@@ -19,7 +19,10 @@ const foot=()=>{const n=p.getNumberOfPages();for(let i=1;i<=n;i++){p.setPage(i);
 page();const iw=W,ih=W*600/900,iy=74;p.addImage(d.room,'JPEG',0,iy,iw,ih);
 {const k=W/900,y=iy+ih+20,a=262*k,b=689*k,m=(a+b)/2;line(a,iy+ih+3,a,y+7,C.brass,.6);line(b,iy+ih+3,b,y+7,C.brass,.6);font('Inter','normal',11);const t='2134 mm',tw=p.getTextWidth(t)/2+8;line(a,y,m-tw,y,C.brass,1.2);line(m+tw,y,b,y,C.brass,1.2);for(const x of [a,b])line(x-5,y+5,x+5,y-5,C.brass,1.2);p.text(t,m,y+4,{align:'center'})}
 head('Your home *brief*',M,iy+ih+104,62);
-font('Inter','normal',12,C.muted);p.text(wrap('What '+d.client+' told us about how they want to live. Every mood board, drawing and material starts from this sheet.',390),M,iy+ih+142,{lineHeightFactor:1.5});
+const link=(x,y)=>{if(!d.link)return;const l='Open or change this brief online';font('Inter','bold',10);p.textWithLink(l,x,y,{url:d.link});line(x,y+3,x+p.getTextWidth(l),y+3,C.ink,.6)};
+{d.changed=d.changed||[];let y=iy+ih+128;if(d.changed.length){/* what is new in this version, one line each */font('Inter','bold',11);p.text('Changed in R'+d.rev,M,y);y+=15;const n=d.changed.length>3?2:3;font('Inter','normal',10.5,C.muted);for(const c of d.changed.slice(0,n)){const l=wrap(c,W-2*M-14);p.text(l[0]+(l.length>1?'\u2026':''),M,y);y+=13.5}if(d.changed.length>n)p.text('and '+(d.changed.length-n)+' more, listed on the last page',M,y)}
+else{font('Inter','normal',12,C.muted);p.text(wrap('What '+d.client+' told us about how they want to live. Every mood board, drawing and material starts from this sheet.',390),M,y+2,{lineHeightFactor:1.5})}
+link(M,H-168)}
 {const y=H-154,h=43,w=(W-2*M)/2,cells=[['Client',d.client],['Project',d.job],['Home',d.home],['Version','R'+d.rev+', '+d.date]];p.setDrawColor(C.ink);p.setLineWidth(1);p.rect(M,y,w*2,h*2);line(M+w,y,M+w,y+h*2);line(M,y+h,M+w*2,y+h);cells.forEach(([l,v],i)=>{const x=M+(i%2)*w+12,yy=y+(i>>1)*h;font('Inter','normal',8.5,C.muted);p.text(l,x,yy+16);font('Inter','bold',11.5);p.text(v,x,yy+31)})}
 /* 2: where the mood boards start */
 page();head('Where your mood *boards* start',M,104,38);
@@ -33,7 +36,7 @@ if(d.chapters.some(c=>c[1].length)){page();head('What you *told* us',M,104,38)}c
 const room=h=>{if(cy+h<=bot)return;if(col==0){col=1;cy=top}else{page();head('What you *told* us',M,104,38);col=0;cy=top}};
 const X=()=>M+col*(cw+28);
 for(const [c,rows] of d.chapters){if(!rows.length)continue;room(60);font('Serif','normal',20);p.text(c,X(),cy+14);cy+=20;
- for(const [l,v] of rows){font('Inter','bold',10);const t=wrap(v,cw),h=15+t.length*12.5+6;room(h);font('Inter','normal',8,C.muted);p.text(l,X(),cy+10);font('Inter','bold',10);p.text(t,X(),cy+21.5,{lineHeightFactor:1.25});cy+=h;line(X(),cy,X()+cw,cy)}cy+=15}
+ for(const [l,v,img] of rows){font('Inter','bold',10);const t=img?[]:wrap(v,cw),h=15+(img?img.h+2:t.length*12.5)+6;room(h);font('Inter','normal',8,C.muted);p.text(l,X(),cy+10);font('Inter','bold',10);if(img)p.addImage(img.src,'JPEG',X(),cy+13,img.w,img.h);else p.text(t,X(),cy+21.5,{lineHeightFactor:1.25});cy+=h;line(X(),cy,X()+cw,cy)}cy+=15}
 /* 4: to talk about, stages, sign-off */
 page();y=104;const need=h=>{if(y+h>bot){page();y=96}};
 if(d.talk.length){head('To talk about',M,y,30);y+=18;font('Inter','normal',10.5);const ls=d.talk.map(t=>wrap(t,W-2*M-28)),h=ls.reduce((n,l)=>n+l.length*13+7,0)+8;const y0=y;y+=17;ls.forEach((l,i)=>{font('Inter','normal',10.5);p.text(l,M+14,y,{lineHeightFactor:1.24});y+=l.length*13+7;if(i<ls.length-1)line(M+14,y-12.5,W-M-14,y-12.5)});p.setDrawColor(C.terra);p.setLineWidth(.9);p.rect(M,y0,W-2*M,h);y=y0+h+42}
@@ -41,7 +44,7 @@ need(330);head('With you until *handover*',M,y,30);y+=20;font('Inter','normal',9
 const c1=M,c2=M+132,c3=W-M-164,c4=W-M-96;font('Inter','normal',8.5,C.muted);[['Stage',c1],['Hold it against',c2],['Date',c3],['Signed',c4]].forEach(([t,x])=>p.text(t,x,y));y+=6;line(M,y,W-M,y,C.ink,.9);
 for(const [t,v,done] of d.stages){font('Inter','normal',9);const l=wrap(v||'Your answers',c3-c2-14),h=Math.max(32,l.length*11.5+14);need(h);font('Inter','bold',10.5);p.text(t,c1,y+18);font('Inter','normal',9,C.muted);p.text(l,c2,y+17,{lineHeightFactor:1.28});if(done){font('Inter','bold',9.5,C.sage);p.text(done,c3,y+18)}else line(c3,y+h-9,c4-14,y+h-9);line(c4,y+h-9,W-M,y+h-9);y+=h;line(M,y,W-M,y)}
 y+=24;
-if(d.link){need(20);font('Inter','bold',10);p.textWithLink('Open or change this brief online',M,y,{url:d.link});line(M,y+3,M+p.getTextWidth('Open or change this brief online'),y+3,C.ink,.6);y+=22}
+need(20);link(M,y);y+=22;
 if(d.revs.length>1){need(60);font('Inter','bold',10.5);p.text('Versions',M,y);y+=14;for(const [r,t] of d.revs){const l=wrap(r+': '+t,W-2*M);need(l.length*12+6);font('Inter','normal',9,C.muted);p.text(l,M,y,{lineHeightFactor:1.3});y+=l.length*12+3}y+=8}
 if(y+44>bot){page();y=H/2-60}
 {const by=Math.max(y+30,bot-14);const e=head('Measure twice. *Live once.*',M,by,32);dim(M,e,by+14,1.4)}

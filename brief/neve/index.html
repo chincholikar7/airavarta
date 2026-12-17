@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Neve home brief</title>
-<meta name="claude:search" content="A short tap-through design questionnaire for Mr. and Mrs. Neve by Airavarta Architects and Interiors, ending in a one-page home brief. A drawn living room changes as the client picks style, warm or cool colours, wood, textures, lighting, family needs, storage and room choices. The finished brief starts the mood boards, is sent to WhatsApp, keeps a list of changes and has stage checks up to handover. Also called a client questionnaire, design brief or taste quiz.">
+<meta name="claude:search" content="A short tap-through design questionnaire for Mr. and Mrs. Neve by Airavarta Architects and Interiors, ending in a one-page home brief. A drawn living room changes as the client picks style, warm or cool colours, wood, textures, lighting, family needs, storage and room choices. The finished brief starts the mood boards, is shared on WhatsApp as a numbered PDF, keeps a list of changes and has stage checks up to handover. Also called a client questionnaire, design brief or taste quiz.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Welcome home, Mr. and Mrs. Neve">
@@ -176,7 +176,7 @@ nav{position:sticky;bottom:0;background:var(--plaster);display:grid;grid-templat
 .send{display:grid;gap:10px;padding:16px;background:var(--deep)}.send .two{display:grid;gap:8px}
 .rows{margin:0}.rows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;border-bottom:1px solid var(--hair);padding:9px 0;align-items:start}.rows dt{font-size:14px;color:var(--muted)}.rows dd{margin:0;font-weight:500;grid-column:1}.rows button{grid-row:1/span 2;grid-column:2;font-size:14px}
 .sec{display:grid;gap:8px}.talk{margin:0;padding:0 14px;list-style:none;border:1px solid var(--terra)}.talk li{padding:10px 0;border-bottom:1px solid var(--hair)}.talk li:last-child{border:0}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-bottom:1px solid var(--hair);padding:12px 0;align-items:center}.stage p{font-size:14px;color:var(--muted);grid-column:1}.stage strong{font-weight:600}.stage button{grid-column:2;grid-row:1/span 2;min-height:44px;padding:8px 12px;background:none;border:1px solid var(--hair);color:var(--ink);font-weight:500;font-size:14px}.stage button[aria-pressed=true]{border-color:var(--sage);color:var(--sage);font-weight:600}.stage a{grid-column:1/-1;color:var(--sage);font-size:14px;padding:6px 0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-bottom:1px solid var(--hair);padding:12px 0;align-items:center}.stage p{font-size:14px;color:var(--muted);grid-column:1}.stage strong{font-weight:600}.stage button{grid-column:2;grid-row:1/span 2;min-height:44px;padding:8px 12px;background:none;border:1px solid var(--hair);color:var(--ink);font-weight:500;font-size:14px}.stage button[aria-pressed=true]{border-color:var(--sage);color:var(--sage);font-weight:600}.stage .txt,.stage a.txt{grid-column:1/-1;grid-row:auto;border:0;padding:6px 0;color:var(--sage);font-weight:600;font-size:14px;justify-self:start}
 .rev{margin:0;padding:0;list-style:none}.rev li{border-bottom:1px solid var(--hair);padding:9px 0}.rev span{color:var(--muted);font-size:14px;display:block}
 .sign{font:400 30px/1.1 "Instrument Serif",Georgia,serif;padding:12px 0 8px}
 .note{font-size:14px;color:var(--muted)}.bar{padding:12px 14px;border:1px solid var(--brass);display:grid;gap:6px}
@@ -250,10 +250,13 @@ const dec=c=>{let n=0n;for(const x of c)n=n*36n+BigInt(parseInt(x,36));const a={
 const wid=g=>g.t=='pick'?g.max:g.t=='multi'?Math.ceil(g.o.length*Math.log(2)/Math.log(36)):1, OLD=G.reduce((n,g)=>n+wid(g),0);
 const decOld=c=>{const a={};let p=0;for(const g of G){const w=wid(g),t=c.substr(p,w),n=parseInt(t,36);p+=w;if(g.t=='num'){if(n)a[g.k]=Math.min(n,9)}else if(g.t=='one'){if(n&&n<=g.o.length)a[g.k]=n-1}else{const l=g.t=='pick'?[...new Set([...t].map(x=>parseInt(x,36)).filter(x=>x&&x<=g.o.length).map(x=>x-1))]:g.o.map((_,i)=>i).filter(i=>n>>i&1);if(l.length)a[g.k]=l}}return a};
 const fresh=h=>h.c.length==OLD?{...h,c:enc(decOld(h.c))}:h;
-/* the viewer passes at most 128 characters after the #, so the link carries the last three versions */
-const code=(hist,st)=>{const cut=Math.max(0,hist.length-3);return'avn1-'+b36(cut,1)+st.map(n=>b36(n,3)).join('')+hist.slice(cut).map(h=>'-'+b36(h.d,3)+h.c).join('')};
-const uncode=s=>{const at=w=>String(s).toLowerCase().match(new RegExp('avn1-([0-9a-z])([0-9a-z]{'+STW+'})((?:-[0-9a-z]{'+w+'})+)(?![0-9a-z-])')),m=at(LEN+3)||at(OLD+3);if(!m)return null;const off=parseInt(m[1],36),hist=m[3].slice(1).split('-').map(x=>fresh({d:parseInt(x.slice(0,3),36),c:x.slice(3)}));return{off,hist,st:m[2].match(/.{3}/g).map(x=>parseInt(x,36))}};
-const open=(s)=>{const u=uncode(s);if(!u)return null;const hist=[...Array.from({length:u.off},()=>({d:u.hist[0].d,c:u.hist[0].c,gap:1})),...u.hist],n=String(s).match(/^Note: (.+)$/m),note=n?n[1].trim():'';return{a:dec(hist[hist.length-1].c),note,noteSent:note,hist,st:u.st,at:N}};
+const mask=st=>st.reduce((m,n,i)=>n?m|1<<i:m,0);
+/* a note travels after a ~ as base64url */
+const pack=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''), unpack=t=>{try{return new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))}catch(e){return''}};
+/* the link inside each PDF: approvals, the last twelve versions, and the note */
+const code=(hist,st,note)=>{const cut=Math.max(0,hist.length-12);return'avn1-'+b36(cut,1)+st.map(n=>b36(n,3)).join('')+hist.slice(cut).map(h=>'-'+b36(h.d,3)+b36(h.x,2)+h.c).join('')+(note&&note.trim()?'~'+pack(note.trim()):'')};
+const uncode=s=>{const at=w=>String(s).toLowerCase().match(new RegExp('avn1-([0-9a-z])([0-9a-z]{'+STW+'})((?:-[0-9a-z]{'+w+'})+)(?![0-9a-z-])'));const m=at(LEN+5)||at(LEN+3)||at(OLD+3);if(!m)return null;const off=parseInt(m[1],36),st=m[2].match(/.{3}/g).map(x=>parseInt(x,36)),hist=m[3].slice(1).split('-').map(x=>x.length==LEN+5?{d:parseInt(x.slice(0,3),36),x:parseInt(x.slice(3,5),36),c:x.slice(5)}:fresh({d:parseInt(x.slice(0,3),36),x:mask(st),c:x.slice(3)}));return{off,hist,st}};
+const open=(s)=>{const u=uncode(s);if(!u)return null;const hist=[...Array.from({length:u.off},()=>({...u.hist[0],gap:1})),...u.hist],k=String(s).match(/avn1-[0-9a-z-]+~([\w-]+)/i),n=String(s).match(/^Note: (.+)$/m),note=k?unpack(k[1]).slice(0,400):n?n[1].trim():'';return{a:dec(hist[hist.length-1].c),note,noteSent:note,hist,st:u.st,at:N}};
 /* words */
 const shown=(g,a)=>!g.if||g.if(a);
 const val=(g,a)=>{const v=a[g.k];if(!shown(g,a))return'';if(g.t=='num')return v?String(v):'';if(v==null||(Array.isArray(v)&&!v.length))return'';return(Array.isArray(v)?v:[v]).map(i=>g.o[i][0]).join(', ')};
@@ -262,7 +265,12 @@ const people=a=>[['adults','adult','adults'],['kids','child','children'],['elder
 const rows=(q,a)=>{const r=[];if(q.id=='family'){const p=people(a);if(p)r.push(['Living here',p])}for(const g of q.g){if(g.t=='num')continue;const v=val(g,a);if(v)r.push([g.l,v])}return r};
 const diff=(x,y)=>{const out=[];if(people(x)!=people(y))out.push('People: '+(people(x)||'not set')+' to '+(people(y)||'not set'));for(const g of G){if(g.t=='num')continue;const p=val(g,x),n=val(g,y);if(p!=n)out.push(g.l+': '+(p||'not set')+' to '+(n||'not set'))}return out};
 const last=()=>S.hist[S.hist.length-1];
-const changes=()=>{if(!S.hist.length)return[];const c=diff(dec(last().c),S.a);if(S.note!=S.noteSent)c.push('Your note');return c};
+const vdiff=(p,h)=>[...diff(dec(p.c),dec(h.c)),...STAGES.flatMap(([t],i)=>{const was=p.x>>i&1,is=h.x>>i&1;return was==is?[]:[t+(is?(i<3?' marked final':' approved'):' opened again')]}),...((p.x^h.x)>>6&1?['Note updated']:[])];
+/* the version that would be shared now */
+const draft=()=>({d:today(),c:enc(S.a),x:mask(S.st)|(S.hist.length?(last().x>>6&1)^(S.note.trim()!=S.noteSent.trim()):0)<<6});
+const changes=()=>S.hist.length?vdiff(last(),draft()):[];
+const bundle=()=>({hist:!S.hist.length||changes().length?[...S.hist,draft()]:S.hist});
+const commit=h=>{S.hist=h;S.noteSent=S.note};
 const talk=a=>{const t=[],av=a.avoid||[],f=a.feel||[],own=a.own||[];
  if(av.includes(0)&&a.shine>0)t.push('You like some gloss, and glossy surfaces are on your never list. Which surfaces can shine?');
  if(av.includes(1)&&(f.includes(5)||(a.r3||[]).includes(3)))t.push('You like a dark, rich look but no dark walls. We could keep the dark for furniture.');
@@ -277,14 +285,6 @@ const talk=a=>{const t=[],av=a.avoid||[],f=a.feel||[],own=a.own||[];
  if(a.vastu===0)t.push('Please share your vastu notes before we fix the beds, stove and mandir.');
  if(a.date===1)t.push('Please share the date you have in mind.');
  return t};
-const message=()=>{const ch=changes(),first=!S.hist.length,h=first||ch.length?[...S.hist,{d:today(),c:enc(S.a)}]:S.hist,r=h.length-1,L=[];
- L.push('*Home brief: '+CLIENT+'*','Airavarta, '+JOB+', R'+r+', '+day(h[r].d),'');
- if(ch.length)L.push('*Changed in R'+r+'*',...ch.map(x=>'- '+x),'');
- let c='';for(const q of Q){const w=rows(q,S.a);if(!w.length)continue;if(q.ch!=c){if(c)L.push('');L.push('*'+q.ch+'*');c=q.ch}w.forEach(([l,v])=>L.push(l+': '+v))}
- const t=talk(S.a);if(t.length)L.push('','*To talk about*',...t.map(x=>'- '+x));
- const st=STAGES.map((s,i)=>S.st[i]?s[0]+' ('+day(S.st[i])+')':'').filter(Boolean);if(st.length)L.push('','*Approved so far*',st.join(', '));
- if(S.note.trim())L.push('','Note: '+S.note.trim().replace(/\s+/g,' '));
- L.push('',(PAGE?'Open this brief: '+PAGE+'#':'Brief code: ')+code(h,S.st));return{text:L.join('\n'),hist:h}};
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 /* keep */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -332,22 +332,24 @@ const lightSvg=a=>{const L=a.light,glow=L==1?'#FFFFFF':'#FFD27F',wall=palOf(a)[1
 const words=(ks,a)=>ks.map(k=>val(by(k),a)).filter(Boolean).join(', ');
 const board=a=>{const p=palOf(a),t=a.tex||[],mats=[a.wood!=null?grain(WOODS[a.wood],a.wood):'',...t.map(tex)].filter(Boolean);
  return'<div class="sec"><h3>Next, your mood <em>boards</em></h3><p class="note">We turn your answers into three boards for you to finalise. This is where they start.</p><div class="board"><figure><div class="chips">'+[1,2,3,5,6].map(i=>'<u style="background:'+p[i]+'"></u>').join('')+'</div>'+cap('Colour palettes',[val(by('temp'),a),val(by('pal'),a)].filter(Boolean).join(', '))+'</figure><figure><div class="mats">'+(mats.join('')||tex(2))+'</div>'+cap('Materials and textures',['wood','shine','tex'].map(k=>val(by(k),a)).filter(Boolean).join(', '))+'</figure><figure>'+lightSvg(a)+''+cap('Lighting mood',val(by('light'),a))+'</figure></div></div>'};
-const brief=()=>{const ch=changes(),sent=S.hist.length>0,m=message(),r=m.hist.length-1,todo=!sent||ch.length;document.body.className='';$('#count').textContent=sent?'Brief R'+(S.hist.length-1):'Your brief';prog(N);q.className='brief';
- const tk=talk(S.a),revs=S.hist.map((h,i)=>({h,i,c:i&&!S.hist[i-1].gap?diff(dec(S.hist[i-1].c),dec(h.c)):null})).filter(x=>!x.h.gap).reverse();
+const pdfName=h=>'Neve home brief R'+(h.length-1)+' - '+day(h[h.length-1].d)+'.pdf';
+const pdfButton=(id,t,c)=>OWN?'<button class="'+c+'" '+id+'>'+(canFiles()?t:'Download the PDF')+'</button>':'<a class="'+c+'" '+id+' target="_blank" rel="noopener" href="'+esc(PAGE+'#'+code(bundle().hist,S.st,S.note))+'">'+t+'</a>';
+const brief=()=>{const ch=changes(),sent=S.hist.length>0,m=bundle(),r=m.hist.length-1,todo=!sent||ch.length;document.body.className='';$('#count').textContent=sent?'Brief R'+(S.hist.length-1):'Your brief';prog(N);q.className='brief';
+ const tk=talk(S.a),revs=S.hist.map((h,i)=>({h,i,c:i&&!S.hist[i-1].gap?vdiff(S.hist[i-1],h):null})).filter(x=>!x.h.gap).reverse();
  q.innerHTML=(alt?'<div class="bar"><p>This brief came from WhatsApp. This phone also holds a different one.</p><button class="txt" id="usealt">Open the one on this phone</button></div>':'')
- +'<h1>Your home <em>brief</em></h1><p class="help">'+(sent?'Come back here any time before handover. Change an answer and send the new version to the group.':'Have a look. If it sounds like you, send it to our WhatsApp group.')+'</p>'
- +'<div class="tb"><div><span>Client</span>'+CLIENT+'</div><div><span>Project</span>'+JOB+'</div><div><span>Home</span>3 BHK, 1161 sq ft carpet</div><div><span>Version</span>'+(todo?'R'+r+', not sent yet':'R'+r+', '+day(last().d))+'</div></div>'
+ +'<h1>Your home <em>brief</em></h1><p class="help">'+(sent?'Come back here any time before handover. Change an answer and share the new PDF with the group.':'Have a look. If it sounds like you, share the PDF with our WhatsApp group.')+'</p>'
+ +'<div class="tb"><div><span>Client</span>'+CLIENT+'</div><div><span>Project</span>'+JOB+'</div><div><span>Home</span>3 BHK, 1161 sq ft carpet</div><div><span>Version</span>'+(todo?'R'+r+', not shared yet':'R'+r+', '+day(last().d))+'</div></div>'
  +'<div class="send">'+(ch.length?'<p><strong>'+ch.length+(ch.length==1?' change':' changes')+' since R'+(S.hist.length-1)+'</strong></p><p class="note">'+ch.map(esc).join('<br>')+'</p>':'')
- +(OWN?'<button class="btn" id="pdf">'+(canFiles()?(todo?'Share the PDF on WhatsApp':'Share the PDF again'):'Download the PDF')+'</button>':'')+'<div class="two"><a class="btn'+(OWN?' line':'')+'" id="send" target="_blank" rel="noopener" href="'+esc(wa(m.text))+'">'+(OWN?'Send as a message':todo?(sent?'Send R'+r+' on WhatsApp':'Send on WhatsApp'):'Send R'+r+' again')+'</a><button class="btn line" id="copy">Copy text</button></div>'+(OWN?'':'<a class="btn line" target="_blank" rel="noopener" href="'+esc(PAGE+'#'+code(m.hist,S.st))+'">Get the PDF</a>')+'<p class="note" id="sendnote" role="status">'+esc(flash||(OWN?(canFiles()?'Pick WhatsApp, then our project group.':'Save the PDF, then drop it in our WhatsApp group.'):'WhatsApp opens with the brief written out. Choose our project group and press send.'))+'</p><textarea id="plain" aria-label="Brief text" readonly hidden></textarea></div>'
+ +pdfButton('id="pdf"',todo&&sent?'Share PDF R'+r+' on WhatsApp':'Share the PDF on WhatsApp','btn')+'<p class="note"><strong>'+esc(pdfName(m.hist))+'</strong></p><p class="note" id="sendnote" role="status">'+esc(flash||(!OWN?'This opens your brief on our website, where you can share it.':canFiles()?'Pick WhatsApp, then our project group.':'Save the PDF, then drop it in our WhatsApp group.'))+'</p></div>'
  +board(S.a)
  +(tk.length?'<div class="sec"><h3>To talk about</h3><ul class="talk">'+tk.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')
- +'<div class="sec"><h3>With you until <em>handover</em></h3><p class="note">Mood boards come first, then drawings and site. At each stage, hold our work against your answers. When you are both happy, tap once.</p><div>'+STAGES.map(([t,ks],i)=>{const v=ks.map(k=>{const t=val(by(k),S.a);return t&&(i<3?t:by(k).l+': '+t)}).filter(Boolean).join(i<3?', ':'. ');return'<div class="stage"><strong>'+t+'</strong><p>'+esc(v||'Check it against your answers')+'</p><button data-st="'+i+'" id="st-'+i+'" aria-pressed="'+!!S.st[i]+'">'+(S.st[i]?(i<3?'Final, ':'Matches, ')+day(S.st[i]).replace(/ \d{4}$/,''):i<3?'Mark as final':'It matches')+'</button>'+(S.st[i]?'<a target="_blank" rel="noopener" href="'+esc(wa(t+(i<3?': final from our side (':': matches our home brief (')+JOB+', R'+Math.max(0,S.hist.length-1)+', '+day(S.st[i])+').'))+'">Tell the WhatsApp group</a>':'')+'</div>'}).join('')+'</div></div>'
+ +'<div class="sec"><h3>With you until <em>handover</em></h3><p class="note">Mood boards come first, then drawings and site. At each stage, hold our work against your answers. When you are both happy, tap once.</p><div>'+STAGES.map(([t,ks],i)=>{const v=ks.map(k=>{const t=val(by(k),S.a);return t&&(i<3?t:by(k).l+': '+t)}).filter(Boolean).join(i<3?', ':'. ');return'<div class="stage"><strong>'+t+'</strong><p>'+esc(v||'Check it against your answers')+'</p><button data-st="'+i+'" id="st-'+i+'" aria-pressed="'+!!S.st[i]+'">'+(S.st[i]?(i<3?'Final, ':'Matches, ')+day(S.st[i]).replace(/ \d{4}$/,''):i<3?'Mark as final':'It matches')+'</button>'+(S.st[i]&&!(S.hist.length&&last().x>>i&1)?pdfButton('data-share',canFiles()||!OWN?'Share the updated PDF with the group':'','txt'):'')+'</div>'}).join('')+'</div></div>'
  +[...new Set(Q.map(x=>x.ch))].map(c=>'<div class="sec"><h3>'+esc(c)+'</h3><dl class="rows">'+Q.map((x,i)=>{if(x.ch!=c)return'';const w=rows(x,S.a),L=w.length?w:[[x.g[0].l,'Not answered']];return L.map(([l,v],j)=>'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd>'+(j?'':'<button class="txt" data-edit="'+i+'" aria-label="Change '+esc(l)+'">Change</button>')+'</div>').join('')}).join('')+(c=='Working together'&&S.note.trim()?'<div><dt>Note</dt><dd>'+esc(S.note)+'</dd></div>':'')+'</dl></div>').join('')
- +(revs.length?'<div class="sec"><h3>Versions</h3><ul class="rev">'+revs.map(x=>'<li><strong>R'+x.i+'</strong>, '+day(x.h.d)+'<span>'+(x.c?(x.c.map(esc).join('<br>')||'Note updated'):x.i?'Changes are listed in the WhatsApp group':'First brief')+'</span></li>').join('')+'</ul></div>':'')
+ +(revs.length?'<div class="sec"><h3>Versions</h3><ul class="rev">'+revs.map(x=>'<li><strong>R'+x.i+'</strong>, '+day(x.h.d)+'<span>'+(x.c?x.c.map(esc).join('<br>'):x.i?'Changes are listed in the earlier PDFs':'First brief')+'</span></li>').join('')+'</ul></div>':'')
  +'<div class="sec"><button class="txt" id="haveone">Open this brief on another phone</button></div><p class="sign">Measure twice. <em>Live once.</em></p>';
  paint(S.a);if(OWN){clearTimeout(pt);pt=setTimeout(()=>{if(S.at==N&&q.className=='brief')prep().catch(()=>{})},900)}};
 let pt=0;
-const paste=()=>{document.body.className='nopic';$('#count').textContent='Open a brief';q.className='';q.innerHTML='<h2 tabindex="-1">Open your *brief*</h2>'.replace(/\*(.+?)\*/,'<em>$1</em>')+'<p class="help">'+(PAGE?'Tap the link at the end of the brief in our WhatsApp group. If that doesn\u2019t open it, copy the whole message and paste it here.':'Copy the whole brief message from our WhatsApp group and paste it here.')+'</p><textarea id="pasted" aria-label="Brief message"></textarea><p class="note" id="pnote" role="status"></p><nav><button class="txt" id="pback">Back</button><button class="btn" id="popen">Open brief</button></nav>'};
+const paste=()=>{document.body.className='nopic';$('#count').textContent='Open a brief';q.className='';q.innerHTML='<h2 tabindex="-1">Open your *brief*</h2>'.replace(/\*(.+?)\*/,'<em>$1</em>')+'<p class="help">Open the latest PDF in our WhatsApp group and tap \u201COpen or change this brief online\u201D on the first page. If that doesn\u2019t work, copy that link and paste it here.</p><textarea id="pasted" aria-label="Brief link"></textarea><p class="note" id="pnote" role="status"></p><nav><button class="txt" id="pback">Back</button><button class="btn" id="popen">Open brief</button></nav>'};
 const demoStop=()=>{clearInterval(timer);timer=0};
 const welcome=()=>{document.body.className='';q.className='welcome';q.innerHTML=WELCOME;$('#count').textContent='3 BHK interiors';prog(0);
  if(Object.keys(S.a).length){$('#start').textContent='Carry on where you left'}
@@ -370,45 +372,44 @@ q.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return
   return}
  if(b.dataset.n){const k=b.dataset.n,n=Math.max(0,Math.min(9,(a[k]||0)+ +b.dataset.by));if(n)a[k]=n;else delete a[k];if(!a.kids)delete a.ages;if(!a.elders)delete a.stay;return refresh()}
  if(b.dataset.edit!=null){before=JSON.stringify([S.a,S.note]);edit=true;flash='';return go(+b.dataset.edit)}
- if(b.dataset.st!=null){const i=+b.dataset.st;S.st[i]=S.st[i]?0:today();const y=scrollY;show();scrollTo(0,y);$('#st-'+i).focus({preventScroll:true});return}
+ if(b.id=='pdf'||b.dataset.share!=null){if(OWN)return void sharePdf(b);const h=bundle().hist;setTimeout(()=>{commit(h);const y=scrollY;show();scrollTo(0,y)},60);return}
+ if(b.dataset.st!=null){const i=+b.dataset.st;S.st[i]=S.st[i]?0:today();flash='';const y=scrollY;show();scrollTo(0,y);$('#st-'+i).focus({preventScroll:true});return}
  switch(b.id){
  case'start':{const f=Q.findIndex(x=>!done(x));return go(Object.keys(a).length?(f<0?N:f):0)}
  case'next':clearTimeout(wait);if(edit&&Q[S.at].id=='temp'&&a.pal==null)return go(S.at+1);if(edit){edit=false;return go(N)}return go(S.at+1);
  case'back':clearTimeout(wait);if(edit){[S.a,S.note]=JSON.parse(before);edit=false;return go(N)}return go(S.at-1);
- case'send':case'copy':{const m=message(),r=m.hist.length-1;if(b.id=='copy'){const t=m.text,box=$('#plain'),fail=()=>{const p=$('#plain');p.hidden=false;p.value=t;p.focus();p.select();$('#sendnote').textContent='Select this text and copy it into our WhatsApp group.'};
-   try{navigator.clipboard.writeText(t).then(()=>{S.hist=m.hist;S.noteSent=S.note;flash='Copied R'+r+'. Paste it into our WhatsApp group.';const y=scrollY;show();scrollTo(0,y)},fail)}catch(err){fail()}return}
-  setTimeout(()=>{S.hist=m.hist;S.noteSent=S.note;flash='R'+r+' is ready in WhatsApp. Choose our project group and press send. Nothing opened? Use Copy text.';const y=scrollY;show();scrollTo(0,y)},60);return}
- case'pdf':return void sharePdf(b);
  case'usealt':S=alt;alt=null;S.at=N;return show(true);
  case'haveone':demoStop();return paste();
  case'pback':return show(true);
- case'popen':{const o=open($('#pasted').value);if(!o){$('#pnote').textContent='We couldn\u2019t find a brief in that text. Copy the whole message, including the last line.';return}S=o;alt=null;return show(true)}}});
+ case'popen':{const o=open($('#pasted').value);if(!o){$('#pnote').textContent='We couldn\u2019t find a brief in that link. Copy the whole link from the latest PDF.';return}S=o;alt=null;return show(true)}}});
 q.addEventListener('input',e=>{if(e.target.id=='note'){S.note=e.target.value;save()}});
 /* the signature PDF, drawn ahead of the tap so the phone's share sheet opens at once */
 const script=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('load'));document.head.append(e)});
-let kit=null;const pdfKit=()=>kit||(kit=script('lib/jspdf-4.2.1.umd.min.js').then(()=>script('pdf.js')).catch(e=>{kit=null;throw e}));
+let kit=null;const pdfKit=()=>kit||(kit=script('lib/jspdf-4.2.1.umd.min.js').then(()=>script('pdf.js?v=2')).catch(e=>{kit=null;throw e}));
 const raster=(svg,w,h,k)=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#EFE8DC';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.92))};m.onerror=()=>no(new Error('image'));m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
 const sized=(svg,w,h)=>svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" '+(svg.includes('viewBox')?'':'viewBox="0 0 '+w+' '+h+'" '));
 const roomSvg=()=>{const c=room.cloneNode(true),A=[...room.querySelectorAll('*')],B=[...c.querySelectorAll('*')];A.forEach((e,i)=>{const o=getComputedStyle(e);if(e.closest('defs'))return;for(const k of['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-linejoin','stroke-linecap','opacity','mix-blend-mode'])B[i].style.setProperty(k,o.getPropertyValue(k).replace(/url\("?[^#"]*(#[^")]+)"?\)/,'url($1)'));B[i].style.transition='none'});c.querySelectorAll('.dim,.dimt').forEach(e=>e.remove());c.removeAttribute('style');c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('viewBox','0 0 900 600');c.setAttribute('width',900);c.setAttribute('height',600);return new XMLSerializer().serializeToString(c)};
-const makePdf=async()=>{await pdfKit();const a=S.a,m=message(),r=m.hist.length-1,p=palOf(a),tx=a.tex||[],W=507.28,names=[...(a.wood!=null?[[WOODS[a.wood][0],grain(WOODS[a.wood],a.wood)]]:[]),...tx.map(i=>[TEX[i][0],tex(i)])],w=(W-8*(names.length-1))/(names.length||1),mats=[];
+const makePdf=async()=>{await pdfKit();const a=S.a,m=bundle(),r=m.hist.length-1,p=palOf(a),tx=a.tex||[],W=507.28,names=[...(a.wood!=null?[[WOODS[a.wood][0],grain(WOODS[a.wood],a.wood)]]:[]),...tx.map(i=>[TEX[i][0],tex(i)])],w=(W-8*(names.length-1))/(names.length||1),mats=[];
  for(const[n,g]of names)mats.push([n,await raster(sized(g,Math.round(w),142),w,142,3)]);
- const revs=m.hist.map((h,i)=>h.gap?null:['R'+i+', '+day(h.d),i&&!m.hist[i-1].gap?diff(dec(m.hist[i-1].c),dec(h.c)).join('; ')||'Note updated':i?'Changes are listed in the WhatsApp group':'First brief']).filter(Boolean).reverse();
+ const revs=m.hist.map((h,i)=>h.gap?null:['R'+i+', '+day(h.d),i&&!m.hist[i-1].gap?vdiff(m.hist[i-1],h).join('; '):i?'Changes are listed in the earlier PDFs':'First brief']).filter(Boolean).reverse();
  const note=S.note.trim().replace(/\s+/g,' ');
- return{name:'Home brief R'+r+' - Mr and Mrs Neve.pdf',blob:window.makeBriefPdf({client:CLIENT,job:JOB,home:'3 BHK, 1161 sq ft carpet',rev:r,date:day(m.hist[r].d),room:await raster(roomSvg(),900,600,2),palette:words(['temp','pal'],a),materials:words(['wood','shine','tex'],a),lighting:val(by('light'),a),swatches:[['Walls',p[1]],['Panelling',p[2]],['Sofa',p[3]],['Accent',p[5]],['Cushions',p[6]]],mats,light:await raster(sized(lightSvg(a),W,142),W,142,3),talk:talk(a),
-  chapters:[...new Set(Q.map(x=>x.ch))].map(c=>[c,[...Q.filter(x=>x.ch==c).flatMap(x=>rows(x,a)),...(c=='Working together'&&note?[['Note',note]]:[])]]),link:PAGE+'#'+code(m.hist,S.st),stages:STAGES.map(([t,ks],i)=>[t,ks.map(k=>{const v=val(by(k),a);return v&&(i<3?v:by(k).l+': '+v)}).filter(Boolean).join(i<3?', ':'. '),S.st[i]?day(S.st[i]):'']),revs})}};
+ return{name:pdfName(m.hist),blob:window.makeBriefPdf({client:CLIENT,job:JOB,home:'3 BHK, 1161 sq ft carpet',rev:r,changed:r&&!m.hist[r-1].gap?vdiff(m.hist[r-1],m.hist[r]):[],date:day(m.hist[r].d),room:await raster(roomSvg(),900,600,2),palette:words(['temp','pal'],a),materials:words(['wood','shine','tex'],a),lighting:val(by('light'),a),swatches:[['Walls',p[1]],['Panelling',p[2]],['Sofa',p[3]],['Accent',p[5]],['Cushions',p[6]]],mats,light:await raster(sized(lightSvg(a),W,142),W,142,3),talk:talk(a),
+  chapters:[...new Set(Q.map(x=>x.ch))].map(c=>[c,[...Q.filter(x=>x.ch==c).flatMap(x=>rows(x,a)),...(c=='Working together'&&note?[['Note',note,/[^\u0020-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2026]/.test(note)?noteImg(note,239):null]]:[])]]),link:PAGE+'#'+code(m.hist,S.st,S.note),stages:STAGES.map(([t,ks],i)=>[t,ks.map(k=>{const v=val(by(k),a);return v&&(i<3?v:by(k).l+': '+v)}).filter(Boolean).join(i<3?', ':'. '),S.st[i]?day(S.st[i]):'']),revs})}};
+/* the brand font has Latin letters only: a note in Marathi, Hindi or with emoji is drawn with the phone's own font */
+const noteImg=(t,w)=>{const k=4,c=document.createElement('canvas'),x=c.getContext('2d'),f='600 '+10*k+'px Inter,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",system-ui,sans-serif';x.font=f;const L=[];let l='';for(const word of t.split(' ')){const n=l?l+' '+word:word;if(l&&x.measureText(n).width>w*k){L.push(l);l=word}else l=n}L.push(l);const h=L.length*14+2;c.width=w*k;c.height=h*k;x.fillStyle='#EFE8DC';x.fillRect(0,0,c.width,c.height);x.font=f;x.fillStyle='#1B211E';L.forEach((v,i)=>x.fillText(v,0,(i*14+10.5)*k));return{src:c.toDataURL('image/jpeg',.95),w,h}};
 const stamp=()=>JSON.stringify([S.a,S.note,S.st,S.hist.length,today()]);
-const prep=()=>{const k=stamp();if(ready&&ready.k==k)return ready.p;const x={k,m:message(),f:null};ready=x;x.p=makePdf().then(f=>{x.f=new File([f.blob],f.name,{type:'application/pdf'});return x});x.p.catch(()=>{if(ready==x)ready=null});return x.p};
+const prep=()=>{const k=stamp();if(ready&&ready.k==k)return ready.p;const x={k,m:bundle(),f:null};ready=x;x.p=makePdf().then(f=>{x.f=new File([f.blob],f.name,{type:'application/pdf'});return x});x.p.catch(()=>{if(ready==x)ready=null});return x.p};
 const sharePdf=async b=>{const n=$('#sendnote'),t=b.textContent,say=m=>{const e=$('#sendnote');if(e)e.textContent=m};let x=ready&&ready.k==stamp()&&ready.f?ready:null;
- if(!x){b.disabled=true;b.textContent='Making the PDF\u2026';try{x=await prep()}catch(e){say('The PDF could not be made. Check your connection, or use Send as a message.');return}finally{b.disabled=false;b.textContent=t}}
- const sent=w=>{S.hist=x.m.hist;S.noteSent=S.note;flash=w;const y=scrollY;show();scrollTo(0,y)},r=x.m.hist.length-1;
- if(canFiles()){try{await navigator.share({files:[x.f],title:x.f.name})}catch(e){if(e.name=='AbortError')return say('Not shared yet. Tap again when you are ready.');if(e.name=='NotAllowedError'){b.textContent='PDF ready, tap to share';return}return save()}return sent('R'+r+' shared. We\u2019ll take it from there.')}
- save();function save(){const u=URL.createObjectURL(x.f),l=document.createElement('a');l.href=u;l.download=x.f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);sent('R'+r+' saved. Drop it in our WhatsApp group.')}};
+ if(!x){b.disabled=true;b.textContent='Making the PDF\u2026';try{x=await prep()}catch(e){say('The PDF could not be made. Check your connection and try again.');return}finally{b.disabled=false;b.textContent=t}}
+ const sent=w=>{commit(x.m.hist);flash=w;const y=scrollY;show();scrollTo(0,y)},r=x.m.hist.length-1;
+ if(canFiles()){try{await navigator.share({files:[x.f],title:x.f.name})}catch(e){if(e.name=='AbortError')return say('Not shared yet. Tap again when you are ready.');if(e.name=='NotAllowedError'){b.textContent='PDF ready, tap to share';return}return save()}return sent('PDF R'+r+' shared.')}
+ save();function save(){const u=URL.createObjectURL(x.f),l=document.createElement('a');l.href=u;l.download=x.f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);sent('PDF R'+r+' saved. Drop it in our WhatsApp group.')}};
 /* a brief link from WhatsApp carries the answers after the # */
 const fromHash=()=>{const o=open(location.hash);if(!o)return false;const mine=S.hist.length||Object.keys(S.a).length?S:null,n=o.hist.length-1,m=mine&&mine.hist[n];
- if(m&&m.d==o.hist[n].d&&m.c==o.hist[n].c){if(mine.hist.length)S.at=N;return true}
- alt=mine&&mine.hist.length?mine:null;o.note=o.noteSent='';S=o;return true};
+ if(m&&m.d==o.hist[n].d&&m.c==o.hist[n].c&&m.x==o.hist[n].x){if(mine.hist.length)S.at=N;return true}
+ alt=mine&&mine.hist.length?mine:null;S=o;return true};
 addEventListener('hashchange',()=>{if(fromHash())show(true)});
-const start=d=>{const s=d&&d.a&&d.hist?d:load();if(s){S=Object.assign(S,s);S.st=STAGES.map((_,i)=>S.st[i]||0);S.hist=S.hist.map(fresh)}if(S.at>N)S.at=N;fromHash();show()};
+const start=d=>{const s=d&&d.a&&d.hist?d:load();if(s){S=Object.assign(S,s);S.st=STAGES.map((_,i)=>S.st[i]||0);S.hist=S.hist.map(h=>fresh(h.x==null?{...h,x:mask(S.st)}:h))}if(S.at>N)S.at=N;fromHash();show()};
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>JSON.parse(JSON.stringify(S)));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
