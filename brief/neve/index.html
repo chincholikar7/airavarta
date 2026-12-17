@@ -21,8 +21,8 @@
 @font-face{font-family:Inter;src:url(fonts/Inter-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/Inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
 /* Airavarta Signature: plaster ground, ink lines, one brass dimension line, square corners. Terracotta = problem, sage = fix. */
-:root{color-scheme:light dark;--plaster:light-dark(#EFE8DC,#1B211E);--deep:light-dark(#E6DDCE,#252C28);--ink:light-dark(#1B211E,#EFE8DC);--brass:light-dark(#B8894D,#C99A5E);--brasst:light-dark(#A06F33,#D3A56A);--terra:light-dark(#A84D31,#E08A6A);--sage:light-dark(#4C6353,#8BA592);--muted:light-dark(#625E56,#A8A396);--hair:light-dark(#C8BEAC,#3A433E)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--plaster:#EFE8DC;--deep:#E6DDCE;--ink:#1B211E;--brass:#B8894D;--brasst:#A06F33;--terra:#A84D31;--sage:#4C6353;--muted:#625E56;--hair:#C8BEAC}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--plaster:#1B211E;--deep:#252C28;--ink:#EFE8DC;--brass:#C99A5E;--brasst:#D3A56A;--terra:#E08A6A;--sage:#8BA592;--muted:#A8A396;--hair:#3A433E}}:root[data-theme=dark]{color-scheme:dark;--plaster:#1B211E;--deep:#252C28;--ink:#EFE8DC;--brass:#C99A5E;--brasst:#D3A56A;--terra:#E08A6A;--sage:#8BA592;--muted:#A8A396;--hair:#3A433E}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--plaster);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.06;text-wrap:balance}h1{font-size:clamp(40px,5vw,60px)}h2{font-size:clamp(32px,3.4vw,42px)}h3{font-size:25px}
