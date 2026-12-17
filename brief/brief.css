@@ -38,7 +38,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .o .no{position:absolute;right:10px;top:8px;font:400 20px/1 "Instrument Serif",Georgia,serif}
 .never .o[aria-pressed=true]{background:none;color:var(--terra);border-color:var(--terra);text-decoration:line-through}.never .o.x[aria-pressed=true]{background:var(--ink);color:var(--plaster);border-color:var(--ink);text-decoration:none}
 .o.sw{padding:0;align-content:start;gap:0}.o.sw>span{padding:9px 12px 10px}.o.sw>span small{display:block}.o.sw i{display:flex;height:54px}.o.sw i u{flex:1}.o.sw i u:first-child{flex:2.2}
-.o.wd{padding:0;gap:0}.o.wd>span{padding:9px 12px}.o.wd svg{display:block;width:100%;height:40px}.o.wd.tx svg{height:66px}.o.wd.tx .no{background:var(--ink);padding:5px 8px;right:0;top:0}
+.o.wd{padding:0;gap:0}.o.wd>span{padding:9px 12px}.o.wd svg{display:block;width:100%;height:40px}.o.wd.tx svg{height:72px}.o.wd.tx{align-content:start}.o.wd.tx small{display:block;margin-top:1px}.o.wd.tx .no{background:var(--ink);padding:5px 8px;right:0;top:0}
 .step{display:grid;grid-template-columns:1fr 48px 44px 48px;align-items:center;border-bottom:1px solid var(--hair);padding:4px 0;text-align:center}.step span{text-align:start;font-weight:500}.step button{height:48px;background:none;border:1px solid var(--hair);color:var(--ink);font-size:22px;line-height:1}.step output{font:400 28px/1 "Instrument Serif",Georgia,serif}
 .how{margin:0;padding:14px 16px;background:var(--deep);display:grid;gap:8px}.how p{display:block}
 textarea{width:100%;min-height:84px;padding:12px;background:none;color:var(--ink);border:1px solid var(--hair);font-size:16px;line-height:1.5;resize:vertical}label{font-weight:600;display:grid;gap:8px}label span{font-weight:400;color:var(--muted);font-size:14px}

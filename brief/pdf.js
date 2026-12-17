@@ -36,7 +36,7 @@ link(M,H-168)}
 page();head('Where your mood *boards* start',M,104,38);
 let y=136;const band=(t,v,h,f)=>{font('Inter','bold',12);p.text(t,M,y);font('Inter','normal',10,C.muted);const l=wrap(v||'We will suggest this one',W-2*M);text(l,M,y+15);y+=15+l.length*12.5;f(y);y+=h+34};
 band('Colour palettes',d.palette,158,y=>{const w=W-2*M,first=w*.34,r=(w-first)/(d.swatches.length-1);let x=M;d.swatches.forEach(([n,c],i)=>{const sw=i?r:first;p.setFillColor(c);p.rect(x,y,sw,142,'F');font('Inter','normal',8.5,C.muted);p.text(n,x,y+154);x+=sw});p.setDrawColor(C.hair);p.setLineWidth(.7);p.rect(M,y,w,142)});
-band('Materials and textures',d.materials,158,y=>{const n=d.mats.length||1,g=8,w=(W-2*M-g*(n-1))/n;d.mats.forEach(([t,img],i)=>{const x=M+i*(w+g);p.addImage(img,'JPEG',x,y,w,142);font('Inter','normal',8.5,C.muted);p.text(t,x,y+154)});if(!d.mats.length){p.setDrawColor(C.hair);p.rect(M,y,W-2*M,142)}});
+band('Materials and textures',d.materials,158,y=>{const n=d.mats.length||1,g=8,w=(W-2*M-g*(n-1))/n;d.mats.forEach(([t,img],i)=>{const x=M+i*(w+g);p.addImage(img,'JPEG',x,y,w,142);font('Inter','normal',8.5,C.muted);text(fit(t,w),x,y+154)});if(!d.mats.length){p.setDrawColor(C.hair);p.rect(M,y,W-2*M,142)}});
 if(d.lighting!=null)band('Lighting mood',d.lighting,142,y=>p.addImage(d.light,'JPEG',M,y,W-2*M,142));
 /* 3: answers, in two columns */
 const cw=(W-2*M-28)/2;let col=0,cy=0;const top=128,bot=H-64,told=()=>{page();head('What you *told* us',M,104,38)};

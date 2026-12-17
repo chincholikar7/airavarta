@@ -15,12 +15,12 @@ const TYPES = [
 const NOUN = { 7: 'office', 8: 'showroom', 9: 'clinic', 10: 'café', 12: 'space' };
 const SCOPES = ['Full interiors', 'Modular furniture only', 'Renovation', 'Design and drawings only'];
 const WHO = ['One person', 'A couple', 'A family', 'A business'];
-const bedItems = L('Hydraulic bed|Wardrobe|Sliding wardrobe|Lofts|Study table|Dresser|Side tables|Headboard|TV unit|Wallpaper|Wall panelling|Walk-in wardrobe');
+const bedItems = L('Hydraulic bed|Wardrobe|Sliding wardrobe|Lofts|Study table|Dresser|Side tables|Headboard|TV unit|Wallpaper|Wall panelling|Walk-in wardrobe|Fluted panels|Gypsum wall design');
 const ROOM = {
-  ent: { t: 'Entrance', p: 'When the door opens, you see:', o: O('Art or wallpaper|A lamp or deity niche|A mirror and soft light|Clean and plain'), i: L('Shoe rack|Seating|Wall panelling|Wallpaper|Safety door|Console|Mirror|Storage') },
-  liv: { t: 'Living and dining', p: 'Mostly for:', o: O('TV and movies|Family and guests|Reading and quiet|Kids playing'), i: L('Sofa|Accent chairs|TV unit|Bookshelf|Wall panelling|Dining table|Crockery unit|Wallpaper|Bar unit|Curtains') },
+  ent: { t: 'Entrance', p: 'When the door opens, you see:', o: O('Art or wallpaper|A lamp or deity niche|A mirror and soft light|Clean and plain'), i: L('Shoe rack|Seating|Wall panelling|Wallpaper|Safety door|Console|Mirror|Storage|Fluted panels|Gypsum wall design') },
+  liv: { t: 'Living and dining', p: 'Mostly for:', o: O('TV and movies|Family and guests|Reading and quiet|Kids playing'), i: L('Sofa|Accent chairs|TV unit|Bookshelf|Wall panelling|Dining table|Crockery unit|Wallpaper|Bar unit|Curtains|Fluted panels|Gypsum wall design') },
   din: { t: 'Dining', p: 'Most meals are:', o: O('Everyone together|Quick and casual|With guests often|Long and slow'), i: L('Dining table|Crockery unit|Wall panelling|Wallpaper|Bench seating|Hanging lights|Bar unit') },
-  kit: { t: 'Kitchen', p: 'At home there is:', o: O('Full cooking daily|Light cooking|A cook who comes in|Baking and trying things'), i: L('Base units|Wall units|Tall unit|Lofts|New counter|Wall tiles|Breakfast counter|Chimney and hob') },
+  kit: { t: 'Kitchen', p: 'At home there is:', o: O('Full cooking daily|Light cooking|A cook who comes in|Baking and trying things'), i: L('Base units|Wall units|Tall unit|Lofts|New counter|Wall tiles|Breakfast counter|Chimney and hob|Fluted glass shutters') },
   uti: { t: 'Utility', p: 'Mostly for:', o: O('Washing and drying|Doing the dishes|Storage|House help to work in'), i: L('Washing machine unit|Storage|Sink|Weather cover|Drying rack') },
   mas: { t: 'Master bedroom', p: 'The mood:', o: O('Hotel calm|Soft and cosy|Bright and airy|Dark and rich'), i: bedItems },
   bed: { t: 'Bedroom', p: 'The mood:', o: O('Hotel calm|Soft and cosy|Bright and airy|Dark and rich'), i: bedItems },
@@ -62,7 +62,25 @@ const PAL = [
   ['Taupe and blush', '#EBE2DB', '#B79E90', '#D7C8BD', '#C58F84', '#C58F84', '#8B7468', '#CDB9AD', '#E5D8CF'], ['Stone and forest', '#E7E4DA', '#3F5546', '#D2CDBE', '#3F5546', '#3F5546', '#A78B5D', '#B9B39F', '#DDD8CA']];
 const TMP = [['', '#F3E5D0', '#E9D2B4', '#F0DEC4', '#DDB48F', '#DDB48F', '#E9CFAE', '#E0C5A0', '#F0DEC4'], ['', '#E6EBED', '#CBD6DB', '#DEE5E8', '#A7BAC4', '#A7BAC4', '#C9D5DB', '#C3CFD5', '#DEE5E8'], ['', '#EEEAE2', '#DAD3C6', '#E6E1D6', '#BDB3A2', '#BDB3A2', '#D8D0C2', '#CFC7B8', '#E6E1D6']];
 const WOODS = [['Light oak', '#D6B78C', '#BC9868'], ['Honey teak', '#B98047', '#95602D'], ['Walnut', '#74503A', '#543722'], ['Mostly painted', '#ECE7DD', '#D5CDBE']];
-const TEX = [['Cane weave', '#E0C592', 18, 18, '<path d="M0 0L18 18M18 0L0 18M9 0V18M0 9H18" stroke="#8C6A35" stroke-width="1.7"/><circle cx="9" cy="9" r="2.4" fill="#5E4520"/>'], ['Fluted wood', '#B98047', 16, 10, '<path d="M2 0V10" stroke="#5E3A18" stroke-width="2.6"/><path d="M9 0V10" stroke="#E5B27A" stroke-opacity=".7" stroke-width="3.4"/>'], ['Linen and cotton', '#E6DCC9', 8, 8, '<path d="M0 2H8M0 6H8" stroke="#B9AA8E" stroke-width="1.1"/><path d="M2 0V8M6 0V8" stroke="#CDBFA5" stroke-width="1.1"/>'], ['Velvet', '#4C6A5C', 60, 10, '<path d="M8 0V10" stroke="#8FB09F" stroke-opacity=".35" stroke-width="12"/><path d="M36 0V10" stroke="#1E332A" stroke-opacity=".4" stroke-width="18"/>'], ['Marble', '#F2EFE9', 150, 66, '<path d="M-4 50C30 44 42 20 76 22S120 4 154 6M40 38C56 46 70 60 96 70M84 22C100 34 130 30 154 44" fill="none" stroke="#8D8A86" stroke-width="1.8"/><path d="M0 14C20 12 30 2 44 -4M104 30C112 44 118 52 120 70" fill="none" stroke="#C9A868" stroke-width="1.4"/>'], ['Brass and metal', '#C39350', 70, 9, '<path d="M0 1.5H44M20 4.5H70M0 7.5H30" stroke="#F0CE93" stroke-width="1"/><path d="M50 1.5H70M0 4.5H14M36 7.5H70" stroke="#8A6128" stroke-width="1"/>'], ['Limewash paint', '#DCC4A8', 150, 66, '<path d="M0 10C30 0 60 22 92 12S140 8 150 16V34C120 44 90 24 58 36S14 40 0 30Z" fill="#EAD8C1" fill-opacity=".8"/><path d="M20 50C50 42 84 60 120 48S150 56 150 56V66H10Z" fill="#CBAE8C" fill-opacity=".55"/>'], ['Rough stone', '#B5AA9A', 96, 44, '<path d="M0 0H38V20H0ZM42 0H92V14H42ZM42 18H70V42H42ZM74 18H96V42H74ZM0 24H38V42H0Z" fill="#CFC5B5" stroke="#857A69" stroke-width="1.6"/>']];
+/* materials: name, base colour, tile width, tile height, drawing, where it goes. The place in this list is its number in saved briefs, so only ever add at the end. § becomes a unique id. */
+const TEX = [
+  ['Cane and rattan', '#E0C592', 18, 18, '<path d="M0 0L18 18M18 0L0 18M9 0V18M0 9H18" stroke="#8C6A35" stroke-width="1.7"/><circle cx="9" cy="9" r="2.4" fill="#5E4520"/>', 'Shutters and chairs'],
+  ['Fluted panels', '#B98047', 16, 10, '<path d="M2 0V10" stroke="#5E3A18" stroke-width="2.6"/><path d="M9 0V10" stroke="#E5B27A" stroke-opacity=".7" stroke-width="3.4"/>', 'TV wall, behind the bed'],
+  ['Linen and cotton', '#E6DCC9', 8, 8, '<path d="M0 2H8M0 6H8" stroke="#B9AA8E" stroke-width="1.1"/><path d="M2 0V8M6 0V8" stroke="#CDBFA5" stroke-width="1.1"/>', 'Curtains and sofas'],
+  ['Velvet', '#4C6A5C', 60, 10, '<path d="M8 0V10" stroke="#8FB09F" stroke-opacity=".35" stroke-width="12"/><path d="M36 0V10" stroke="#1E332A" stroke-opacity=".4" stroke-width="18"/>', 'Sofas and chairs'],
+  ['Marble look', '#F2EFE9', 150, 66, '<path d="M-4 50C30 44 42 20 76 22S120 4 154 6M40 38C56 46 70 60 96 70M84 22C100 34 130 30 154 44" fill="none" stroke="#8D8A86" stroke-width="1.8"/><path d="M0 14C20 12 30 2 44 -4M104 30C112 44 118 52 120 70" fill="none" stroke="#C9A868" stroke-width="1.4"/>', 'Counters and TV wall'],
+  ['Metal strips', '#5A4739', 44, 10, '<path d="M0 0H1V10H0Z" fill="#3F3128"/><path d="M20 0H24V10H20Z" fill="#D2A257"/><path d="M21 0H22V10H21Z" fill="#F6DDA6"/>', 'Thin lines in panelling'],
+  ['Texture paint', '#DCC4A8', 150, 66, '<path d="M0 10C30 0 60 22 92 12S140 8 150 16V34C120 44 90 24 58 36S14 40 0 30Z" fill="#EAD8C1" fill-opacity=".8"/><path d="M20 50C50 42 84 60 120 48S150 56 150 56V66H10Z" fill="#CBAE8C" fill-opacity=".55"/>', 'One soft feature wall'],
+  ['Stone cladding', '#857A69', 96, 44, '<path d="M0 0H38V20H0Z" fill="#CFC5B5"/><path d="M41 0H93V14H41Z" fill="#BDB19E"/><path d="M41 17H70V42H41Z" fill="#D8CFC1"/><path d="M73 17H94V42H73Z" fill="#C4B9A7"/><path d="M0 23H38V42H0Z" fill="#B3A793"/>', 'Entrance and balcony'],
+  ['Fluted glass', '#BFD3D1', 13, 10, '<defs><linearGradient id="§g"><stop offset="0" stop-color="#86A5A3"/><stop offset=".3" stop-color="#F1F8F7"/><stop offset=".62" stop-color="#C3D8D6"/><stop offset="1" stop-color="#8FAEAC"/></linearGradient></defs><rect width="13" height="10" fill="url(#§g)"/>', 'Kitchen and wardrobe shutters'],
+  ['Wallpaper', '#E9E3D2', 52, 52, '<path d="M13 50C12 34 16 20 26 8M39 52C38 44 41 36 47 29" fill="none" stroke="#7F8B6B" stroke-width="1.4"/><path d="M16 34C6 33 3 26 3 20C12 21 16 27 16 34ZM17 28C19 18 27 16 33 17C31 26 25 29 17 28ZM22 15C17 9 19 3 22 -1C27 4 27 10 22 15ZM40 43C33 43 30 38 30 33C37 34 40 38 40 43ZM42 37C43 29 49 27 54 28C52 35 48 38 42 37Z" fill="#8E9C7A"/><path d="M28 6C30 1 36 1 37 5C38 10 31 12 28 6ZM5 47C6 43 11 43 12 46C12 50 7 52 5 47Z" fill="#C58B63"/>', 'Behind the bed, entrance'],
+  ['Gypsum wall design', '#EFEBE3', 44, 44, '<path d="M0 0L22 22L0 44Z" fill="#DDD6CA"/><path d="M44 0L22 22L44 44Z" fill="#FCFAF6"/><path d="M0 0L22 22L44 0Z" fill="#F4F1EA"/><path d="M0 44L22 22L44 44Z" fill="#C9C0B1"/>', 'Painted 3D patterns and frames'],
+  ['Cushioned panels', '#A07A61', 40, 40, '<path d="M20 1L39 20L20 39L1 20Z" fill="#B8927A"/><path d="M20 1L39 20L20 14L1 20Z" fill="#CFAD97"/><path d="M0 1L19 20L0 39ZM40 1L21 20L40 39Z" fill="#B08A71"/><path d="M0 0L40 40M40 0L0 40" stroke="#6E4E3B" stroke-width="1.6"/><circle cx="0" cy="0" r="3" fill="#5B3F2E"/><circle cx="40" cy="0" r="3" fill="#5B3F2E"/><circle cx="0" cy="40" r="3" fill="#5B3F2E"/><circle cx="40" cy="40" r="3" fill="#5B3F2E"/><circle cx="20" cy="20" r="3" fill="#5B3F2E"/>', 'Headboards and seating'],
+  ['Tinted mirror', '#8A7766', 110, 66, '<path d="M-10 66L46 0H66L10 66ZM26 66L82 0H88L32 66Z" fill="#fff" fill-opacity=".28"/><path d="M0 0H110V66H0Z" fill="none" stroke="#5C4C3F" stroke-width="3"/>', 'Makes small rooms feel bigger'],
+  ['Jaali', '#F0E7D7', 34, 34, '<path d="M17 3L21 13L31 17L21 21L17 31L13 21L3 17L13 13Z" fill="#6A5038"/><path d="M0 0L7 2L2 7ZM34 0L27 2L32 7ZM0 34L7 32L2 27ZM34 34L27 32L32 27Z" fill="#6A5038"/>', 'Partitions and pooja']
+];
+/* the order clients see; the ones after 12 are off until the studio turns them on */
+const TEXSHOW = [1, 8, 9, 10, 11, 6, 7, 4, 13, 0, 5, 12, 2, 3];
 
 /* ---------- standard questions ----------
    only: h home, b business. on: shown unless the studio turns it off. {place} becomes home, office and so on. */
@@ -72,7 +90,7 @@ const QS = [
   { id: 'temp', ch: 'Taste', live: 1, auto: 1, h: 'Warm or *cool*?', p: 'This sets the base for every room.', g: [{ k: 'temp', l: 'Warm or cool', t: 'one', c: 'temp', o: O('Warm~Cream, brown, terracotta|Cool~Grey, blue, green|In between~Soft neutrals') }] },
   { id: 'pal', ch: 'Taste', live: 1, auto: 1, h: 'Which *colours* are yours?', p: 'Tap through them and watch the room.', g: [{ k: 'pal', l: 'Colours', t: 'one', c: 'pal', o: PAL.map((p, i) => ({ i, t: p[0], s: '' })) }] },
   { id: 'wood', ch: 'Taste', live: 1, auto: 1, h: 'What kind of *wood*?', p: c => biz(c) ? 'For desks, storage and panelling.' : 'For wardrobes, the kitchen and panelling.', g: [{ k: 'wood', l: 'Wood', t: 'one', c: 'wood', o: WOODS.map((w, i) => ({ i, t: w[0], s: '' })) }, { k: 'shine', l: 'Surface', n: 'And the surface?', t: 'one', c: 'three', o: O('Matt|Glossy|A mix') }] },
-  { id: 'tex', ch: 'Taste', h: 'Which *textures* feel right?', p: 'Pick up to three. You’ll finalise them on your mood board.', g: [{ k: 'tex', l: 'Textures', t: 'pick', max: 3, c: 'tex', o: TEX.map((x, i) => ({ i, t: x[0], s: '' })) }] },
+  { id: 'tex', ch: 'Taste', live: 1, h: 'Which *materials* do you like?', p: 'Pick up to four and watch the room. You’ll finalise them on your mood board.', g: [{ k: 'tex', l: 'Materials', t: 'pick', max: 4, c: 'tex', o: TEXSHOW.map((i, n) => ({ i, t: TEX[i][0], s: TEX[i][5], out: n > 11 })) }] },
   { id: 'light', ch: 'Taste', live: 1, auto: 1, on: c => c.sc != 1, h: c => biz(c) ? 'What kind of *light*?' : 'How do you like your *evenings*?', p: 'We plan lights and switches around this.', g: [{ k: 'light', l: 'Lighting', t: 'one', c: 'one', o: c => biz(c) ? O('Warm and cosy~Soft yellow light|Bright and clear~White light, every corner lit|Changes through the day~Bright for work, softer later') : O('Warm and cosy~Soft yellow light|Bright and clear~White light, every corner lit|Changes with the mood~Bright for work, dim for dinner') }] },
   { id: 'avoid', ch: 'Taste', h: 'What should we *never* do?', p: 'Tap everything you dislike.', g: [{ k: 'avoid', l: 'Never', t: 'multi', c: 'never', x: 10, o: O('Glossy surfaces|Dark walls|Loud colours|Open shelves|Heavy false ceiling|Wallpaper|Too many spotlights|Carved details|Low furniture|Visible handles|Nothing, surprise us') }] },
   { id: 'family', ch: 'Family', only: 'h', h: 'Who are we *designing* for?', p: 'Everyone who will use the home.', g: [{ k: 'adults', l: 'Adults', t: 'num' }, { k: 'kids', l: 'Children', t: 'num' }, { k: 'elders', l: 'Parents or elders', t: 'num' }, { k: 'ages', l: 'Children’s ages', n: 'How old are the children?', t: 'multi', if: a => a.kids > 0, o: O('Under 5|5 to 10|11 to 15|16 and above') }, { k: 'stay', l: 'Parents or elders', n: 'Do the elders live with you?', t: 'one', if: a => a.elders > 0, o: O('Live with us|Visit often') }, { k: 'also', l: 'Also at home', n: 'Is any of this true?', t: 'multi', o: O('We have pets|Someone works from home|Guests stay over often|House help comes daily') }] },
@@ -131,7 +149,7 @@ const pairs = (a, n) => Array.isArray(a) ? a.filter(x => Array.isArray(x) && Num
 const expand = o => {
   if (!o || typeof o != 'object' || !/^[a-z0-9]{2,12}$/.test(o.i)) return null;
   const c = blank(); c.id = o.i; c.v = int(o.v, 0, 1e9, 0); c.n = str(o.n, 80); c.who = int(o.w, 0, 3, 1); c.s = str(o.s, 40) || shortName(c.n, c.who); c.job = str(o.j, 40); c.ty = int(o.t, 0, TYPES.length - 1, 2); c.tl = str(o.l, 40); c.ar = typeof o.a == 'number' && o.a > 0 && o.a < 1e7 ? o.a : 0; c.un = int(o.u, 0, 1, 0); c.loc = str(o.o, 80); c.sc = int(o.c, 0, 3, 0); c.w = int(o.h, 0, 1023, 0);
-  c.rooms = Array.isArray(o.r) ? o.r.filter(r => Array.isArray(r) && Number.isInteger(r[0]) && r[0] >= 0 && r[0] < 60 && owns(ROOM, r[1])).slice(0, 24).map(r => ({ u: r[0], k: r[1], m: int(r[2], 0, 4095, 0), n: str(r[3] || '', 40), p: str(r[4] || '', 80), off: ints(r[5], 59), add: pairs(r[6], 40), ex: Array.isArray(r[7]) ? r[7].map(x => str(x, 40)).filter(Boolean).slice(0, 12) : [] })) : usualRooms(c.ty, c.sc);
+  c.rooms = Array.isArray(o.r) ? o.r.filter(r => Array.isArray(r) && Number.isInteger(r[0]) && r[0] >= 0 && r[0] < 60 && owns(ROOM, r[1])).slice(0, 24).map(r => ({ u: r[0], k: r[1], m: int(r[2], 0, 65535, 0), n: str(r[3] || '', 40), p: str(r[4] || '', 80), off: ints(r[5], 59), add: pairs(r[6], 40), ex: Array.isArray(r[7]) ? r[7].map(x => str(x, 40)).filter(Boolean).slice(0, 12) : [] })) : usualRooms(c.ty, c.sc);
   c.rooms = c.rooms.filter((r, i) => c.rooms.findIndex(x => x.u == r.u) == i);
   if (o.q && typeof o.q == 'object') for (const d of QS) { const x = owns(o.q, d.id) && o.q[d.id]; if (!x) continue; const y = { o: {} }; if (x.y === 0 || x.y === 1) y.on = !!x.y; y.h = str(x.h, 90); y.p = str(x.p, 160); if (x.o && typeof x.o == 'object') for (const g of d.g) if (owns(x.o, g.k) && Array.isArray(x.o[g.k])) y.o[g.k] = { off: ints(x.o[g.k][0], 59), add: pairs(x.o[g.k][1], 40) }; c.q[d.id] = y; }
   c.cq = Array.isArray(o.x) ? o.x.filter(x => Array.isArray(x) && Number.isInteger(x[0]) && x[0] >= 0 && x[0] < 60).slice(0, 12).map(x => ({ u: x[0], t: x[1] ? 'multi' : 'one', h: str(x[2], 90), p: str(x[3] || '', 160), o: pairs(x[4], 60) })) : [];
@@ -141,11 +159,11 @@ const expand = o => {
 };
 
 /* ---------- the questionnaire for one set-up ---------- */
-const make = c => {
+const make = (c, first) => {
   const b = biz(c), place = b ? NOUN[c.ty] : 'home', label = c.tl || (c.ty == 11 ? 'home' : c.ty == 12 ? 'space' : TYPES[c.ty][0]), inline = /^\d/.test(label) ? label : low(label), by = c.by || STUDIO.by, ph = c.ph || STUDIO.ph, name = c.n || (b ? 'your business' : 'your family');
   const tied = c.n.length < 24 ? c.n.replace(/ /g, '\u00A0') : c.n;
   const w = x => (typeof x == 'function' ? x(c) : x), tok = s => w(s).replace(/\{place\}/g, place);
-  const opts = (std, z) => [...w(std).map(o => ({ ...o, off: !!(z && z.off.includes(o.i)) })), ...(z ? z.add.filter(x => x[1]).map(([i, t]) => ({ i, t, s: '', off: z.off.includes(i) })) : [])];
+  const opts = (std, z) => [...w(std).map(o => ({ ...o, off: !!o.out != !!(z && z.off.includes(o.i)) })), ...(z ? z.add.filter(x => x[1]).map(([i, t]) => ({ i, t, s: '', off: z.off.includes(i) })) : [])];
   const rooms = c.rooms.map(r => { const K = ROOM[r.k]; return { u: r.u, k: r.k, name: r.n || K.t, items: [...K.i.filter((_, i) => r.m >> i & 1), ...r.ex], prompt: r.p || K.p, o: opts(K.o, r) }; });
   const pals = {}; PAL.forEach((p, i) => pals[i] = { p, g: i >> 2 }); c.pals.forEach(([i, n, g, h]) => pals[i] = { p: [n || 'Studio palette', h[0], h[1], h[2], h[3], h[3], h[4], h[2], h[0]], g });
   const whole = WHOLE.filter((_, i) => c.w >> i & 1);
@@ -154,6 +172,7 @@ const make = c => {
     const z = c.q[d.id] || { o: {} }, on = z.on != null ? z.on : d.on ? d.on(c) : true;
     if (d.only && d.only != (b ? 'b' : 'h')) continue;
     const q = { id: d.id, ch: d.ch, live: d.live, auto: d.auto, h: z.h || tok(d.h), p: z.p || tok(d.p), on, g: d.g.map(g => ({ ...g, o: g.o && opts(g.o, (z.o || {})[g.k]) })) };
+    if (first && d.id == 'tex') { q.g[0].max = 3; q.g[0].o = [0, 1, 2, 3, 4, 5, 6, 7].map(i => ({ i, t: TEX[i][0], s: '', off: false })); }
     if (d.id == 'pal') { const extra = c.pals.map(([i, n]) => ({ i, t: n || 'Studio palette', s: '', off: false })); q.g[0].o.push(...extra); }
     if (d.id == 'rooms') { q.g = rooms.map(r => ({ k: 'r' + r.u, l: r.name, n: r.name, s: (r.items.length ? r.items[0] + r.items.slice(1).map(x => ', ' + low(x)).join('') + '. ' : '') + r.prompt, t: 'pick', max: 2, o: r.o })); if (!rooms.length) q.on = false; if (!z.p && whole.length) q.p += ' Across the ' + place + ': ' + whole.map(low).join(', ') + '.'; }
     if (d.id == 'refs') q.g = [{ k: 'refs', l: 'Pictures for', t: 'multi', x: 61, o: [...rooms.map(r => ({ i: r.u, t: r.name, s: '' })), { i: 60, t: 'The whole ' + place, s: '' }, { i: 61, t: 'None yet', s: '' }] }, { k: 'love', l: 'What you love in them', n: 'What do you love in them?', t: 'multi', if: a => (a.refs || []).some(i => i != 61), o: opts(O('Colours|Furniture|Lighting|Storage ideas|Ceiling|Wall design|The overall mood'), (z.o || {}).love) }];
@@ -175,9 +194,11 @@ const make = c => {
     if (av.includes(0) && a.shine > 0) t.push('You like some gloss, and glossy surfaces are on your never list. Which surfaces can shine?');
     if (av.includes(1) && (f.includes(5) || dark)) t.push('You like a dark, rich look but no dark walls. We could keep the dark for furniture.');
     if (av.includes(7) && (f.includes(2) || f.includes(3))) t.push('Your style often uses carving, and you don’t want it. How plain should it be?');
+    if (av.includes(5) && (a.tex || []).includes(9)) t.push('You picked wallpaper as a material, and it is on your never list. Shall we leave it out?');
+    if (av.includes(7) && (a.tex || []).includes(13)) t.push('You like jaali, and carved details are on your never list. A simple, straight-line jaali could work.');
     if (av.includes(3) && bs.length) t.push('Shelves are planned' + at(bs) + '. Open, or behind shutters?');
     if (av.includes(4) && c.w & 1) t.push('A false ceiling is planned. Let’s agree how simple it should be.');
-    if (av.includes(5) && wp.length) t.push('Wallpaper is planned' + at(wp) + '. What would you like there instead?');
+    if (av.includes(5) && wp.length && !(a.tex || []).includes(9)) t.push('Wallpaper is planned' + at(wp) + '. What would you like there instead?');
     if (own.includes(6) && so.length) t.push('You are bringing a sofa, and a new one is planned' + at(so) + '. Which one stays?');
     if (own.includes(7) && dt.length) t.push('You are bringing a dining table, and a new one is planned. Which one stays?');
     if (own.includes(8)) t.push('Please share your mattress size, so the beds match it.');
@@ -202,6 +223,8 @@ const make = c => {
       if ((a.store || []).includes(2) && !inRooms('Bookshelf').length) t.push('They have a lot of books, and no bookshelf is planned.');
       if ((a.prior || [])[0] === 6) t.push('Moving in on time matters most to them. Share a dated plan early.');
     }
+    const plan = { 1: ['Fluted panels'], 8: ['Fluted glass shutters'], 9: ['Wallpaper'], 10: ['Gypsum wall design'], 11: ['Headboard'], 4: ['New counter', 'Marble top'] }, miss = (a.tex || []).filter(i => TEX[i] && i != 2 && i != 3 && !(plan[i] && inRooms(...plan[i]).length)).map(i => low(TEX[i][0]));
+    if (miss.length) t.push('They like ' + miss.join(', ') + '. Not in the planned items yet, so check the quotation.');
     if (!(a.refs || []).length || (a.refs || []).includes(61)) t.push('No reference pictures yet. Ask for two or three, or show them some.');
     return t;
   };
@@ -234,10 +257,10 @@ const WORDS = 'Kothrud Wakad Hinjewadi Kharadi Baner Balewadi Aundh Viman Nagar 
 const dict = new TextEncoder().encode(WORDS), squeeze = o => { const b = fflate.deflateSync(new TextEncoder().encode(JSON.stringify(o)), { level: 9, dictionary: dict }); return btoa(Array.from(b, c => String.fromCharCode(c)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const open = t => JSON.parse(new TextDecoder().decode(fflate.inflateSync(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), { dictionary: dict })));
 const base = new URL('.', document.currentScript.src).href;
-const link = (c, S) => base + '#b1.' + squeeze(compact(c)) + (S && S.hist.length ? '.' + make(c).code(S) : '');
-const parse = t => { const m = String(t).match(/b1\.([\w-]+)(?:\.([0-9a-z-]+(?:~[\w-]+)?))?/); if (!m) return null; try { const c = expand(open(m[1])); if (!c) return null; return { c, state: m[2] ? make(c).decode(m[2]) : null }; } catch (e) { return null; } };
+const link = (c, S) => base + '#b2.' + squeeze(compact(c)) + (S && S.hist.length ? '.' + make(c).code(S) : '');
+const parse = t => { const m = String(t).match(/b([12])\.([\w-]+)(?:\.([0-9a-z-]+(?:~[\w-]+)?))?/); if (!m) return null; try { const c = expand(open(m[2])); if (!c) return null; return { c, state: m[3] ? make(c, m[1] == '1').decode(m[3]) : null }; } catch (e) { return null; } };
 /* the link inside a shared PDF */
-const pdfLink = buf => { const t = new TextDecoder('latin1').decode(buf), all = [...t.matchAll(/\/URI\s*\(((?:[^()\\]|\\.)*)\)/g)].map(m => m[1].replace(/\\(.)/g, '$1')); return all.find(u => /#(b1\.|avn1-)/.test(u)) || ''; };
+const pdfLink = buf => { const t = new TextDecoder('latin1').decode(buf), all = [...t.matchAll(/\/URI\s*\(((?:[^()\\]|\\.)*)\)/g)].map(m => m[1].replace(/\\(.)/g, '$1')); return all.find(u => /#(b[12]\.|avn1-)/.test(u)) || ''; };
 /* briefs from the first page made for one client (avn1 links): same questions, older code */
 const OLD = [['feel', 'pick', 6, 2], ['temp', 'one', 3], ['pal', 'one', 12], ['wood', 'one', 4], ['shine', 'one', 3], ['tex', 'pick', 8, 3], ['light', 'one', 3], ['avoid', 'multi', 11], ['adults', 'num'], ['kids', 'num'], ['elders', 'num'], ['ages', 'multi', 4], ['stay', 'one', 2], ['also', 'multi', 4], ['prior', 'pick', 7, 3], ['store', 'multi', 10], ...[0, 1, 2, 3, 4, 5, 6].map(i => ['r' + i, 'pick', 4, 2]), ['own', 'multi', 12], ['pooja', 'one', 3], ['vastu', 'one', 3], ['refs', 'multi', 9], ['love', 'multi', 7], ['yes', 'one', 3], ['time', 'one', 4], ['date', 'one', 2]];
 const oldRad = ([, t, n, m]) => t == 'num' ? [10] : t == 'one' ? [n + 1] : t == 'pick' ? Array(m).fill(n + 1) : [2 ** n], OLDLEN = (OLD.flatMap(oldRad).reduce((n, x) => n * BigInt(x), 1n) - 1n).toString(36).length;
@@ -250,5 +273,6 @@ const legacy = t => {
   const hist = [...Array.from({ length: parseInt(m[1], 36) }, () => ({ ...list[0], gap: 1 })), ...list]; let note = ''; try { note = m[4] ? str(unpack(m[4]), 400) : ''; } catch (e) { }
   return { a: JSON.parse(JSON.stringify(hist[hist.length - 1].a)), note, noteSent: note, hist, st };
 };
-return { STUDIO, TYPES, SCOPES, WHO, ROOM, WHOLE, PAL, TMP, WOODS, TEX, QS, STAGE, STAGESET, biz, squeeze, open, esc, em, str, low, today, day, pack, unpack, minutes, newId, shortName, usualRooms, blank, compact, expand, make, link, parse, pdfLink, legacy, base };
+const fromOld = s => { if (!s || !s.a) return null; const st = {}; (Array.isArray(s.st) ? s.st : []).forEach((n, i) => { if (n) st[i] = n; }); const all = Object.keys(st).map(Number), hist = (Array.isArray(s.hist) ? s.hist : []).filter(h => h && typeof h.c == 'string' && h.c.length == OLDLEN).map(h => ({ d: h.d, x: h.x == null ? all : [0, 1, 2, 3, 4, 5].filter(i => h.x >> i & 1), w: h.x >> 6 & 1, a: oldDec(h.c), ...(h.gap ? { gap: 1 } : {}) })); return { a: oldRefs(JSON.parse(JSON.stringify(s.a))), note: str(s.note || '', 400), noteSent: str(s.noteSent || '', 400), hist, st, at: int(s.at, -1, 99, -1) }; };
+return { fromOld, TEXSHOW, STUDIO, TYPES, SCOPES, WHO, ROOM, WHOLE, PAL, TMP, WOODS, TEX, QS, STAGE, STAGESET, biz, squeeze, open, esc, em, str, low, today, day, pack, unpack, minutes, newId, shortName, usualRooms, blank, compact, expand, make, link, parse, pdfLink, legacy, base };
 })();

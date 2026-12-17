@@ -20,6 +20,10 @@ const commit=h=>{S.hist=h;S.noteSent=S.note};
 const file=t=>t.replace(/[\\/:*?"<>|#%&'’]+/g,' ').replace(/\s+/g,' ').trim();
 const pdfName=h=>file(X.short+' '+X.place+' brief R'+(h.length-1)+' - '+day(h[h.length-1].d))+'.pdf';
 /* ---- the drawn room ---- */
+{const d=room.querySelector('defs');d.insertAdjacentHTML('beforeend',TEX.map((t,i)=>'<pattern id="m'+i+'" width="'+t[2]+'" height="'+t[3]+'" patternUnits="userSpaceOnUse" patternTransform="scale('+(i==8?1.5:i==7||i==9||i==10||i==11?1.25:1.1)+')"><rect width="'+t[2]+'" height="'+t[3]+'" fill="'+t[1]+'"/>'+t[4].replace(/§/g,'m'+i)+'</pattern>').join(''))}
+/* wall materials share the wall behind the sofa: one takes it all, more are set side by side like a real feature wall */
+const WALLS=[1,9,10,11,7],ZONES=[[],[[244,462]],[[336,278],[244,92],[614,92]],[[336,278],[244,92],[614,92]],[[336,278],[244,92],[614,92]]];
+let shownWall='';const feature=a=>{const m=(a.tex||[]).filter(i=>WALLS.includes(i)),k=m.join();if(k==shownWall)return;shownWall=k;const z=ZONES[Math.min(m.length,3)],use=m.length==2?[m[0],m[1],m[1]]:m;$('#feature').innerHTML=z.map(([x,w],i)=>'<rect class="s" x="'+x+'" y="26" width="'+w+'" height="546" fill="url(#m'+use[i]+')"/>').join('')};
 const on=(sel,f)=>room.querySelectorAll(sel).forEach(e=>e.classList.toggle('on',!!f(e)));
 const palOf=a=>a.pal!=null&&X.pals[a.pal]?X.pals[a.pal].p:TMP[a.temp!=null?a.temp:2];
 const paint=a=>{const f=a.feel||[],pl=a.pal!=null&&X.pals[a.pal],p=pl?pl.p:a.temp!=null?TMP[a.temp]:null,line=!p,t=pl?pl.g:a.temp,w=a.wood!=null?WOODS[a.wood]:null,set=(k,v)=>v?room.style.setProperty('--'+k,v):room.style.removeProperty('--'+k);
@@ -30,12 +34,12 @@ const paint=a=>{const f=a.feel||[],pl=a.pal!=null&&X.pals[a.pal],p=pl?pl.p:a.tem
  const l=a.light;set('sky',l==0?'#F1C08A':l==2?'#2B3D55':p?'#CFE3EA':null);set('bld',l==0?'#D9A06C':l==2?'#1E2C40':p?'#B7CDD6':null);
  const amb=$('#amb'),gl=$('#glow');amb.setAttribute('fill',l==0?'#F2C07C':'#8A7370');amb.style.opacity=l==0?.3:l==2?.85:0;gl.setAttribute('fill',l==1?'#FFFFFF':'#FFD690');gl.style.opacity=l==null?0:l==1?.75:.9;
  const d=f[1]!=null?f[1]:f[0],st=a.store||(a.storeb||[]).map(i=>[2,3,0,3,6,6,5,6,5,2][i]);
- on('[data-p]',e=>f.length&&+e.dataset.p==f[0]);on('[data-d]',e=>f.length&&+e.dataset.d==d);on('[data-s]',e=>st.includes(+e.dataset.s));on('[data-x]',e=>(a.tex||[]).includes(+e.dataset.x));
+ on('[data-p]',e=>f.length&&+e.dataset.p==f[0]);on('[data-d]',e=>f.length&&+e.dataset.d==d);on('[data-s]',e=>st.includes(+e.dataset.s));on('[data-x]',e=>(a.tex||[]).includes(+e.dataset.x));feature(a);
  on('#diya',()=>a.pooja===0||a.pooja===1);on('#shine',()=>a.shine>0);on('#toys',()=>a.kids>0);on('#stool',()=>a.elders>0);const al=a.also||[];on('#cat',()=>al.includes(0));on('#laptop',()=>al.includes(1)||a.size!=null);on('#cups',()=>al.includes(2)||(a.vis||[]).length>0);
  const rf=(a.refs||[]).map(i=>i==60?X.rooms.length:X.rooms.findIndex(r=>r.u==i)).filter(i=>i>=0);on('#frames rect',e=>rf.includes([...e.parentNode.children].indexOf(e)))};
 const DEMO=[{feel:[1],pal:0,temp:0,wood:1,light:0,store:[2,5]},{feel:[0,4],pal:5,temp:1,wood:0,light:1,store:[2]},{feel:[2],pal:1,temp:0,wood:2,light:2,store:[2,6]},{feel:[5],pal:4,temp:1,wood:2,light:2,store:[2]},{feel:[3],pal:10,temp:2,wood:3,light:0,store:[2,0]}];
 /* ---- swatches ---- */
-let uid=0;const tex=i=>{const t=TEX[i],d='tx'+(++uid);return'<svg aria-hidden="true"><defs><pattern id="'+d+'" width="'+t[2]+'" height="'+t[3]+'" patternUnits="userSpaceOnUse">'+t[4]+'</pattern></defs><rect width="100%" height="100%" fill="'+t[1]+'"/><rect width="100%" height="100%" fill="url(#'+d+')"/></svg>'};
+let uid=0;const tex=i=>{const t=TEX[i],d='tx'+(++uid);return'<svg aria-hidden="true"><defs><pattern id="'+d+'" width="'+t[2]+'" height="'+t[3]+'" patternUnits="userSpaceOnUse">'+t[4].replace(/§/g,d)+'</pattern></defs><rect width="100%" height="100%" fill="'+t[1]+'"/><rect width="100%" height="100%" fill="url(#'+d+')"/></svg>'};
 const grain=i=>{const w=WOODS[i];return'<svg viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><rect width="160" height="40" fill="'+w[1]+'"/>'+(i==3?'':'<path d="M0 8c40-6 80 6 160 0M0 17c50 5 90-6 160 2M0 27c30-4 100 6 160-1M0 35c60 4 90-3 160 1" fill="none" stroke="'+w[2]+'" stroke-width="1.6"/>')+'</svg>'};
 const lightSvg=a=>{const l=a.light,glow=l==1?'#FFFFFF':'#FFD27F';return'<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="300" height="130" fill="'+palOf(a)[1]+'"/>'+(l==2?'<rect width="300" height="130" fill="#3A2C2C" fill-opacity=".62"/>':l==0?'<rect width="300" height="130" fill="#E8A552" fill-opacity=".28"/>':'')+'<g fill="'+glow+'"><path fill-opacity="'+(l==1?.6:.5)+'" d="M66 34h28l44 96H22zM206 34h28l44 96h-116z"/><path d="M0 0h300v5H0z"/></g><path d="M80 5v18M220 5v18" stroke="#1B211E" stroke-width="2"/><path d="M62 36c0-18 36-18 36 0zM202 36c0-18 36-18 36 0z" fill="#B8894D" stroke="#1B211E" stroke-width="2"/></svg>'};
 /* ---- one question ---- */
@@ -43,7 +47,7 @@ const TCOL=[['#EBDCC6','#DDBFA0','#B4573A','#8C6A45'],['#E1E6E8','#8FA6B5','#6E8
 const list=g=>{let o=g.o.filter(x=>!x.off||[].concat(S.a[g.k]==null?[]:S.a[g.k]).includes(x.i));if(g.c=='pal'){const t=S.a.temp,f=o.filter(x=>t!=null?X.pals[x.i].g==t:true);o=t!=null&&f.length?f:t!=null?o:o.filter((x,n,l)=>l.filter((y,m)=>m<n&&X.pals[y.i].g==X.pals[x.i].g).length<2)}return o};
 const opt=(g,o)=>{const v=S.a[g.k],i=o.i,sel=Array.isArray(v)?v.includes(i):v===i,t=esc(o.t),no=g.t=='pick'&&sel&&g.max>1?'<span class="no">'+(v.indexOf(i)+1)+'</span>':'',at='data-k="'+g.k+'" data-i="'+i+'" id="o-'+g.k+'-'+i+'" aria-pressed="'+sel+'"',sm=o.s?'<small>'+esc(o.s)+'</small>':'';
  if(g.c=='pal'||(g.c=='temp'&&TCOL[i])){const p=g.c=='pal'?X.pals[i].p:null,c=p?[p[1],p[2],p[3],p[4],p[6]]:TCOL[i];return'<button class="o sw" '+at+'><i>'+c.map(x=>'<u style="background:'+x+'"></u>').join('')+'</i><span>'+t+sm+'</span></button>'}
- if(g.c=='tex'&&TEX[i])return'<button class="o wd tx" '+at+'>'+tex(i)+'<span>'+t+'</span>'+no+'</button>';
+ if(g.c=='tex'&&TEX[i])return'<button class="o wd tx" '+at+'>'+tex(i)+'<span>'+t+sm+'</span>'+no+'</button>';
  if(g.c=='wood'&&WOODS[i])return'<button class="o wd" '+at+'>'+grain(i)+'<span>'+t+'</span></button>';
  return'<button class="o'+(g.x===i?' x':'')+(g.t=='pick'?' pk':'')+'" '+at+'>'+t+sm+no+'</button>'};
 const group=g=>{if(!X.vis(g,S.a))return'';if(g.t=='num')return'<div class="step"><span>'+esc(g.l)+'</span><button data-n="'+g.k+'" data-by="-1" id="m-'+g.k+'" aria-label="Fewer: '+esc(g.l)+'">\u2212</button><output id="v-'+g.k+'">'+(S.a[g.k]||0)+'</output><button data-n="'+g.k+'" data-by="1" id="p-'+g.k+'" aria-label="More: '+esc(g.l)+'">+</button></div>';
@@ -56,7 +60,7 @@ const extra=x=>x.id=='refs'?'<div class="how"><p>Send them to our WhatsApp group
 const left=()=>X.Q.map((x,i)=>i).filter(i=>!done(X.Q[i]));
 const nextText=x=>edit?'Done':fill?(left().some(i=>i>S.at)?'Next':'See the brief'):S.at==X.N-1?'See '+(C.who==0?'my':'our')+' brief':done(x)?'Next':'Skip';
 const prog=n=>{const e=$('#prog'),w=X&&X.N?n/X.N*100:0;e.querySelector('i').style.width=w+'%';e.querySelectorAll('b')[1].style.left=w+'%';e.setAttribute('aria-valuemax',X?X.N:1);e.setAttribute('aria-valuenow',n)};
-const step=()=>{const x=X.Q[S.at];document.body.className=x.live?'live':['family','team','store','storeb','pooja','refs'].includes(x.id)?'live small':'nopic';
+const step=()=>{const x=X.Q[S.at];document.body.className=x.id=='tex'?'live small':x.live?'live':['family','team','store','storeb','pooja','refs'].includes(x.id)?'live small':'nopic';
  $('#count').textContent=edit?'Changing one answer':fill?'Questions left':x.ch+', '+(S.at+1)+' of '+X.N;prog(S.at+1);q.className='';
  q.innerHTML='<h2 tabindex="-1">'+em(x.h)+'</h2><p class="help">'+esc(x.p)+'</p><div id="groups">'+x.g.map(group).join('')+'</div>'+extra(x)+'<nav><button class="txt" id="back">'+(edit?'Cancel':'Back')+'</button><button class="btn" id="next">'+nextText(x)+'</button></nav>';
  const n=$('#note');if(n)n.value=S.note;paint(S.a)};
@@ -116,11 +120,11 @@ q.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return
  case'usealt':S=alt;alt=null;S.at=X.N;return show(true);
  case'haveone':stop();return paste();
  case'pback':return show(true);
- case'popen':{const t=$('#pasted').value,n=/avn1-/.test(t);if(n&&/\/brief\/neve\//.test(t)){location.href=t.match(/https?:\S+/)[0];return}if(!B.parse(t)){$('#pnote').textContent='We couldn\u2019t find a brief in that link. Copy the whole link from the latest PDF.';return}const h='#'+t.match(/b1\.[\w.~-]+/)[0];if(location.hash==h)open(h);else location.hash=h;return}}});
+ case'popen':{const t=$('#pasted').value,n=/avn1-/.test(t);if(n&&/\/brief\/neve\//.test(t)){location.href=t.match(/https?:\S+/)[0];return}if(!B.parse(t)){$('#pnote').textContent='We couldn\u2019t find a brief in that link. Copy the whole link from the latest PDF.';return}const h='#'+t.match(/b[12]\.[\w.~-]+/)[0];if(location.hash==h)open(h);else location.hash=h;return}}});
 q.addEventListener('input',e=>{if(e.target.id=='note'){S.note=e.target.value;save()}});
 /* ---- the signature PDF, drawn ahead of the tap so the phone's share sheet opens at once ---- */
 const script=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('load'));document.head.append(e)});
-let kit=null;const pdfKit=()=>kit||(kit=script('lib/jspdf-4.2.1.umd.min.js').then(()=>script('pdf.js?v=3')).catch(e=>{kit=null;throw e}));
+let kit=null;const pdfKit=()=>kit||(kit=script('lib/jspdf-4.2.1.umd.min.js').then(()=>script('pdf.js?v=4')).catch(e=>{kit=null;throw e}));
 const raster=(svg,w,h,k)=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#EFE8DC';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.92))};m.onerror=()=>no(new Error('image'));m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
 const sized=(svg,w,h)=>svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" '+(svg.includes('viewBox')?'':'viewBox="0 0 '+w+' '+h+'" '));
 const roomSvg=()=>{const c=room.cloneNode(true),A=[...room.querySelectorAll('*')],Z=[...c.querySelectorAll('*')];A.forEach((e,i)=>{const o=getComputedStyle(e);if(e.closest('defs'))return;for(const k of['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-linejoin','stroke-linecap','opacity','mix-blend-mode'])Z[i].style.setProperty(k,o.getPropertyValue(k).replace(/url\("?[^#"]*(#[^")]+)"?\)/,'url($1)'));Z[i].style.transition='none'});c.querySelectorAll('.dim,.dimt').forEach(e=>e.remove());c.removeAttribute('style');c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('viewBox','0 0 900 600');c.setAttribute('width',900);c.setAttribute('height',600);return new XMLSerializer().serializeToString(c)};
@@ -138,7 +142,7 @@ const sharePdf=async b=>{const t=b.textContent,say=m=>{const e=$('#sendnote');if
  if(canFiles()){try{await navigator.share({files:[x.f],title:x.f.name})}catch(e){if(e.name=='AbortError')return say('Not shared yet. Tap again when you are ready.');if(e.name=='NotAllowedError'){b.textContent='PDF ready, tap to share';return}return keep()}return sent('PDF R'+r+' shared.')}
  keep();function keep(){const u=URL.createObjectURL(x.f),l=document.createElement('a');l.href=u;l.download=x.f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);sent('PDF R'+r+' saved. Drop it in our WhatsApp group.')}};
 /* ---- opening a link ---- */
-const open=t=>{const p=B.parse(t);if(!p||!p.c)return missing(/b1\./.test(t));const held=load(p.c.id),mine=held&&held.s;
+const open=t=>{const p=B.parse(t);if(!p||!p.c)return missing(/b[12]\./.test(t));const held=load(p.c.id),mine=held&&held.s;
  C=held&&held.c&&held.c.v>p.c.v?held.c:p.c;X=B.make(C);alt=null;edit=fill=false;ready=null;S=mine||fresh();document.title=(C.n?C.n+', ':'')+X.place+' brief';
  const o=p.state;if(o){o.at=X.N;const has=mine&&(mine.hist.length||Object.keys(mine.a).length),n=o.hist.length-1;
   if(has&&mine.hist[n]&&X.same(mine.hist[n],o.hist[n]))S.at=X.N;/* this device already has it, or something newer */

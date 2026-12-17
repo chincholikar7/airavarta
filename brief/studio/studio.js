@@ -125,17 +125,19 @@ const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); to
 const download = (n, t, type) => { const u = URL.createObjectURL(new Blob([t], { type })), a = document.createElement('a'); a.href = u; a.download = n; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); };
 
 /* ---------- a PDF or link comes back ---------- */
+const pageSetup = async page => { const h = await (await fetch('../' + page.split('/').slice(-2)[0] + '/index.html', { cache: 'no-cache' })).text(), m = h.match(/data-brief="([\w-]+)"/); return m && B.expand(B.open(m[1])); };
 const receive = async text => {
-  const old = /avn1-/.test(text) && !/b1\./.test(text), p = old ? null : B.parse(text); let c, s, page = '';
+  const old = /avn1-/.test(text) && !/b[12]\./.test(text), p = old ? null : B.parse(text); let c, s, page = '';
   if (p) { c = p.c; s = p.state; }
   else if (old) {
     s = B.legacy(text); page = (text.match(/https?:\/\/[^\s#]+\/brief\/[\w-]+\//) || [''])[0]; if (!s) return 'That link is not complete. Please copy the whole link.';
     const have = DB.list.find(x => x.page && x.page == page); if (have) c = have.c;
-    else { c = B.blank(); c.id = (page.match(/\/brief\/([\w-]+)\//) || [, 'first'])[1].replace(/\W/g, '').slice(0, 12); c.rooms = c.rooms.filter(r => r.k != 'bat').map((r, u) => ({ ...r, u })); try { const h = await (await fetch('../' + page.split('/').slice(-2)[0] + '/index.html')).text(), g = x => (h.match(x) || [, ''])[1]; c.n = g(/CLIENT='([^']*)'/); c.job = g(/JOB='([^']*)'/); c.ar = +g(/(\d+) sq ft carpet/) || 0; c.s = B.shortName(c.n); } catch (e) { } }
+    else { try { c = await pageSetup(page); } catch (e) { } if (!c) return 'Could not read that client\u2019s page. Check your connection and try again.'; }
   }
+  const own = !c && text.match(/https?:\/\/[^\s#]+\/brief\/(?!studio\/)[\w-]+\//); if (own) { page = own[0]; try { c = await pageSetup(page); } catch (e) { } }
   if (!c) return 'There is no brief in that. Choose the PDF they shared, or copy the whole link.';
   let r = DB.list.find(x => x.c.id == c.id), isNew = !r; if (!r) { r = { c, tel: '', made: today(), shared: { d: today(), k: key(c) }, got: null, page }; DB.list.unshift(r); } else if (c.v > r.c.v) r.c = c;
-  if (!s) { save(); return { p: r, t: isNew ? name(r) + ' added. No answers in this link yet.' : 'That is the link you sent. It has no answers yet.' }; }
+  if (!s) { save(); return { p: r, t: isNew ? name(r) + ' added to your clients. No answers yet.' : 'That is the link you sent. It has no answers yet.' }; }
   const X = ctx(r), n = s.hist.length, o = r.got && r.got.s, d = h => h.hist[h.hist.length - 1].d;
   if (o && (o.hist.length > n || (o.hist.length == n && (d(o) > d(s) || X.same(o.hist[n - 1], s.hist[n - 1]))))) { save(); return { p: r, t: o.hist.length > n ? 'That is R' + (n - 1) + '. You already have R' + (o.hist.length - 1) + '.' : 'You already have R' + (n - 1) + '.' }; }
   r.got = { s: { ...s, at: undefined }, d: today() }; save(); return { p: r, t: name(r) + ': R' + (n - 1) + ' is in.' };
@@ -184,7 +186,7 @@ document.addEventListener('click', e => {
     if (act == 'qon') { const on = b.getAttribute('aria-checked') != 'true'; qPart(id).on = on; if (!on) openQ.delete(id); touched(cur); redraw('sw-' + id); return show(on ? id : 'start'); }
     if (act == 'qedit') { openQ.has(id) ? openQ.delete(id) : openQ.add(id); redraw('qe-' + id); return show(id); }
     if (act == 'qreset') { const on = qState(id).on; c.q[id] = { o: {} }; if (on != null) c.q[id].on = on; if (id == 'pal') c.pals = []; touched(cur); redraw('qe-' + id); return; }
-    if (D.qopt) { const o = +D.qopt, g = gPart(id, b.closest('[data-g]').dataset.g); g.off = g.off.includes(o) ? g.off.filter(x => x != o) : [...g.off, o]; b.setAttribute('aria-pressed', !g.off.includes(o)); return touched(cur); }
+    if (D.qopt) { const o = +D.qopt, g = gPart(id, b.closest('[data-g]').dataset.g); g.off = g.off.includes(o) ? g.off.filter(x => x != o) : [...g.off, o]; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') != 'true'); return touched(cur); }
   }
   if (act == 'cadd') { let u = 0; while (c.cq.some(x => x.u == u)) u++; c.cq.push({ u, t: 'one', h: '', p: '', o: [] }); touched(cur); return redraw('ch-' + u); }
   const cc = b.closest('[data-cq]'); if (cc) { const x = c.cq.find(y => y.u == +cc.dataset.cq); if (D.ct) x.t = D.ct; else if (D.cdel) { const o = x.o.find(y => y[0] == +D.cdel); o[1] = ''; } else if (act == 'cdel') c.cq = c.cq.filter(y => y != x); else return; touched(cur); redraw(); }
