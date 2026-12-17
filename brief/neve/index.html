@@ -336,7 +336,7 @@ const pdfName=h=>'Neve home brief R'+(h.length-1)+' - '+day(h[h.length-1].d)+'.p
 const pdfButton=(id,t,c)=>OWN?'<button class="'+c+'" '+id+'>'+(canFiles()?t:'Download the PDF')+'</button>':'<a class="'+c+'" '+id+' target="_blank" rel="noopener" href="'+esc(PAGE+'#'+code(bundle().hist,S.st,S.note))+'">'+t+'</a>';
 const brief=()=>{const ch=changes(),sent=S.hist.length>0,m=bundle(),r=m.hist.length-1,todo=!sent||ch.length;document.body.className='';$('#count').textContent=sent?'Brief R'+(S.hist.length-1):'Your brief';prog(N);q.className='brief';
  const tk=talk(S.a),revs=S.hist.map((h,i)=>({h,i,c:i&&!S.hist[i-1].gap?vdiff(S.hist[i-1],h):null})).filter(x=>!x.h.gap).reverse();
- q.innerHTML=(alt?'<div class="bar"><p>This brief came from WhatsApp. This phone also holds a different one.</p><button class="txt" id="usealt">Open the one on this phone</button></div>':'')
+ q.innerHTML=(alt?'<div class="bar"><p>This brief came from the PDF. There are other answers saved on this device.</p><button class="txt" id="usealt">Open the ones saved here</button></div>':'')
  +'<h1>Your home <em>brief</em></h1><p class="help">'+(sent?'Come back here any time before handover. Change an answer and share the new PDF with the group.':'Have a look. If it sounds like you, share the PDF with our WhatsApp group.')+'</p>'
  +'<div class="tb"><div><span>Client</span>'+CLIENT+'</div><div><span>Project</span>'+JOB+'</div><div><span>Home</span>3 BHK, 1161 sq ft carpet</div><div><span>Version</span>'+(todo?'R'+r+', not shared yet':'R'+r+', '+day(last().d))+'</div></div>'
  +'<div class="send">'+(ch.length?'<p><strong>'+ch.length+(ch.length==1?' change':' changes')+' since R'+(S.hist.length-1)+'</strong></p><p class="note">'+ch.map(esc).join('<br>')+'</p>':'')
@@ -407,7 +407,9 @@ const sharePdf=async b=>{const n=$('#sendnote'),t=b.textContent,say=m=>{const e=
 /* a brief link from WhatsApp carries the answers after the # */
 const fromHash=()=>{const o=open(location.hash);if(!o)return false;const mine=S.hist.length||Object.keys(S.a).length?S:null,n=o.hist.length-1,m=mine&&mine.hist[n];
  if(m&&m.d==o.hist[n].d&&m.c==o.hist[n].c&&m.x==o.hist[n].x){if(mine.hist.length)S.at=N;return true}
- alt=mine&&mine.hist.length?mine:null;S=o;return true};
+ /* the link follows on from what is here: just move ahead. Keep the old one at hand only if it would be lost */
+ const held=mine&&last(),follows=held&&!changes().length&&o.hist.some(h=>h.d==held.d&&h.c==held.c&&h.x==held.x);
+ alt=mine&&!follows?mine:null;S=o;return true};
 addEventListener('hashchange',()=>{if(fromHash())show(true)});
 const start=d=>{const s=d&&d.a&&d.hist?d:load();if(s){S=Object.assign(S,s);S.st=STAGES.map((_,i)=>S.st[i]||0);S.hist=S.hist.map(h=>fresh(h.x==null?{...h,x:mask(S.st)}:h))}if(S.at>N)S.at=N;fromHash();show()};
 const hot=window.claude&&window.claude.hot;
