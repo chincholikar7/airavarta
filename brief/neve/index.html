@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neve home brief</title>
+<meta name="claude:search" content="A short tap-through design questionnaire for Mr. and Mrs. Neve by Airavarta Architects and Interiors, ending in a one-page home brief. A drawn living room changes as the client picks style, warm or cool colours, wood, textures, lighting, family needs, storage and room choices. The finished brief starts the mood boards, is sent to WhatsApp, keeps a list of changes and has stage checks up to handover. Also called a client questionnaire, design brief or taste quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Welcome home, Mr. and Mrs. Neve">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chincholikar7.github.io/airavarta/brief/neve/">
+<meta property="og:image" content="https://chincholikar7.github.io/airavarta/brief/neve/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Your home brief by Airavarta. 15 quick questions, about 4 minutes.">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+/* Airavarta Signature: plaster ground, ink lines, one brass dimension line, square corners. Terracotta = problem, sage = fix. */
+:root{color-scheme:light dark;--plaster:light-dark(#EFE8DC,#1B211E);--deep:light-dark(#E6DDCE,#252C28);--ink:light-dark(#1B211E,#EFE8DC);--brass:light-dark(#B8894D,#C99A5E);--brasst:light-dark(#A06F33,#D3A56A);--terra:light-dark(#A84D31,#E08A6A);--sage:light-dark(#4C6353,#8BA592);--muted:light-dark(#625E56,#A8A396);--hair:light-dark(#C8BEAC,#3A433E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plaster);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.06;text-wrap:balance}h1{font-size:clamp(40px,5vw,60px)}h2{font-size:clamp(32px,3.4vw,42px)}h3{font-size:25px}
+h1 em,h2 em,h3 em,.sign em{color:var(--brasst)}p{margin:0}button,textarea{font:inherit;border-radius:0}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--plaster);display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 16px 8px}
+.tag{font-size:13px;font-weight:600;letter-spacing:.16em}.count{font-size:14px;color:var(--muted)}
+.prog{grid-column:1/-1;height:14px;display:block;width:100%;overflow:visible}
+.prog div{position:relative;height:2px;background:var(--hair);top:6px;margin:0 5px}
+.prog i{position:absolute;left:0;top:0;height:2px;background:var(--brass);width:0;transition:width .5s}
+.prog b{position:absolute;top:-6px;width:2px;height:14px;background:var(--brass);transform:rotate(45deg);left:0;transition:left .5s}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+.pic{background:var(--plaster);z-index:3}.pic svg{display:block;margin:auto;width:min(100%,61dvh);height:auto}
+.live .pic{position:sticky;top:53px}.live .pic svg{width:min(100%,51dvh)}
+.nopic .pic{display:none}.live.small .pic svg{width:min(100%,36dvh)}
+#q{padding:18px 16px 24px;display:grid;gap:16px;align-content:start}
+.welcome p{max-width:34em}.go{position:sticky;bottom:0;background:var(--plaster);padding:10px 0 14px;display:grid}.welcome .txt{order:9}.by{color:var(--muted);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;border-block:1px solid var(--hair);padding:12px 0;gap:12px}
+.facts span{font-size:14px;color:var(--muted)}.facts strong{display:block;font:400 26px/1.1 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;background:var(--ink);color:var(--plaster);border:1px solid var(--ink);font-weight:600;text-decoration:none;text-align:center}
+.btn.line{background:none;color:var(--ink)}.txt{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 0;text-align:start}
+@media(min-width:900px){
+ header{padding:16px 32px 10px}main{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+ .pic,.live .pic,.nopic .pic{display:grid;position:sticky;top:73px;height:calc(100dvh - 73px);align-content:center;background:var(--deep);padding:0}
+ .pic svg,.live .pic svg,.live.small .pic svg{width:min(100%,calc(138dvh - 170px))}
+ .go{position:static;order:8;justify-content:start}.go .btn{padding-inline:34px}
+ #q{padding:40px 48px;max-width:660px;width:100%}.welcome{align-content:center!important;min-height:calc(100dvh - 73px)}
+}
+</style>
+<header><span class="tag">AIRAVARTA · PUNE</span><span class="count" id="count">3 BHK interiors</span>
+<div class="prog" id="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><div><i></i><b></b><b></b></div></div></header>
+<main id="main">
+<style>
+#room{--wall:#F5F0E6;--wall2:#EBE3D4;--panel:#EBE3D4;--sofa:#F5F0E6;--chair:#EBE3D4;--c1:#E0D6C4;--c2:#F5F0E6;--rug:#DDD2BF;--curt:#F5F0E6;--wood:#EBE3D4;--wood2:#DED4C2;--floor:#E3D9C8;--sky:#F5F0E6;--metal:#F5F0E6;--bld:#E6DDCE;--leaf:#E0D6C4}
+#room *{transition:fill .6s,opacity .6s}
+#room .s{stroke:#1B211E;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.n{fill:none}.th{stroke-width:1.3!important;stroke-opacity:.6}
+#room .v{opacity:0}#room .v.on{opacity:1}
+.wall{fill:var(--wall)}.wall2{fill:var(--wall2)}.panel{fill:var(--panel)}.sofa{fill:var(--sofa)}.chair{fill:var(--chair)}.c1{fill:var(--c1)}.c2{fill:var(--c2)}.rug{fill:var(--rug)}.curt{fill:var(--curt)}.wood{fill:var(--wood)}.wood2{fill:var(--wood2)}.floor{fill:var(--floor)}.sky{fill:var(--sky)}.metal{fill:var(--metal)}.bld{fill:var(--bld)}.leaf{fill:var(--leaf)}
+.dim{stroke:var(--brass);stroke-width:3;fill:none}.dimt{fill:var(--ink);font:500 30px Inter,system-ui,sans-serif}.draw{stroke-dasharray:170;animation:dr 1.1s ease-out both}@keyframes dr{from{stroke-dashoffset:170}}
+</style>
+<div class="pic">
+<svg id="room" viewBox="0 0 900 650" role="img" aria-label="Scale drawing of a living room wall that changes with your answers">
+<defs>
+<pattern id="fl" width="15" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v10" stroke="#1B211E" stroke-opacity=".5" stroke-width="1.6"/><path d="M5 0v10" stroke="#fff" stroke-opacity=".25" stroke-width="3"/></pattern>
+<pattern id="ja" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 1L21 11L11 21L1 11Z M11 7L15 11L11 15L7 11Z" fill="none" stroke="#1B211E" stroke-opacity=".5" stroke-width="1.4"/></pattern>
+</defs>
+<rect class="wall" width="900" height="572"/>
+<!-- window, invisible grill, curtain -->
+<rect class="sky s" x="738" y="98" width="180" height="472"/><path class="bld" d="M738 400h44v-70h48v46h34v-96h54v290H738z"/>
+<path class="s n th" d="M758 98v472M778 98v472M798 98v472M818 98v472M858 98v472M878 98v472"/><path class="s n" d="M838 98v472"/>
+<path class="curt s" d="M716 88h62c-6 150 -4 320 -10 480h-54z"/><path class="s n th" d="M732 90c2 160-2 320-2 476M748 90c2 160-2 320-4 476M762 90c0 160-2 320-4 476"/><path class="s n" d="M704 86h196"/>
+<!-- panel behind the sofa -->
+<rect class="panel s" x="244" y="26" width="462" height="546"/>
+<g class="v" data-p="0"><path class="s n th" d="M398 26v546M552 26v546"/></g>
+<g class="v" data-p="1"><rect x="244" y="26" width="462" height="546" fill="url(#fl)"/></g>
+<g class="v" data-p="2"><g class="wall s"><path d="M262 572V262c0-62 65-62 65-112c0 50 65 50 65 112v310z"/><path d="M410 572V262c0-62 65-62 65-112c0 50 65 50 65 112v310z"/><path d="M558 572V262c0-62 65-62 65-112c0 50 65 50 65 112v310z"/></g><path fill="url(#ja)" d="M262 572V262c0-62 65-62 65-112c0 50 65 50 65 112v310zM558 572V262c0-62 65-62 65-112c0 50 65 50 65 112v310z"/></g>
+<g class="v" data-p="3"><path class="s n" d="M0 34h900M0 42h900"/><path class="s n" d="M264 72h118v318H264zM404 72h142v318H404zM568 72h118v318H568z"/><path class="s n th" d="M273 81h100v300H273zM413 81h124v300H413zM577 81h100v300H577z"/></g>
+<g class="v" data-p="4"><g fill="#fff" opacity=".3"><path d="M250 60c80-30 150 20 210 10s120-40 230-10c10 60-60 80-140 70s-160 40-230 20s-80-60-70-90z"/><path d="M252 250c60-40 130 0 200-10s150-10 240 20c-20 60-110 50-190 50s-190 40-250-60z"/></g><path class="s n th" d="M280 110c60-10 90 14 140 6M520 92c50-8 90 10 140 0M300 330c40-8 60 8 100 0M560 250c40-6 70 8 110 0"/></g>
+<g class="v" data-p="5"><g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"><path d="M250 120c70 30 90 90 160 110s110 80 190 90M330 26c20 70 80 100 120 170M706 90c-60 20-90 80-160 90M250 330c50-10 80 20 130 10M706 270c-40 10-70 60-130 60"/></g><path stroke="#B8894D" stroke-width="5" d="M352 26v546M598 26v546"/></g>
+<!-- wall decor -->
+<g class="v" data-d="0"><rect x="385" y="178" width="180" height="196" fill="#FBF8F2" class="s"/><circle class="c1" cx="455" cy="262" r="38"/><path class="c2" d="M410 318h130v26H410z"/><path class="s n" d="M410 300h130"/></g>
+<g class="v" data-d="1"><circle class="s" cx="475" cy="276" r="92" fill="#E9EFEC"/><circle class="s n" cx="475" cy="276" r="82"/><path d="M430 300l60-70M446 320l70-82" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g class="v" data-d="2"><g class="s"><path class="c2" d="M475 372c-60-6-92-40-96-78c44 2 78 30 96 78z"/><path class="c2" d="M475 372c60-6 92-40 96-78c-44 2-78 30-96 78z"/><path class="c1" d="M475 372c-44-26-62-70-52-112c32 18 52 62 52 112z"/><path class="c1" d="M475 372c44-26 62-70 52-112c-32 18-52 62-52 112z"/><path class="c2" d="M475 372c-30-44-30-96 0-136c30 40 30 92 0 136z"/></g></g>
+<g class="v" data-d="3"><path class="s metal" d="M415 372V240c0-40 30-58 60-70c30 12 60 30 60 70v132z"/><path class="s" fill="#E9EFEC" d="M426 362V244c0-32 24-48 49-60c25 12 49 28 49 60v118z"/><path d="M448 300l44-56" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="s metal"><path d="M317 250h12v46h-12zM305 232h36l-6 22h-24zM617 250h12v46h-12zM605 232h36l-6 22h-24z"/></g></g>
+<g class="v" data-d="4"><g class="s"><circle class="wood" cx="424" cy="256" r="56"/><circle class="c2" cx="528" cy="222" r="36"/><circle class="c1" cx="520" cy="322" r="46"/></g><g class="s n th"><circle cx="424" cy="256" r="42"/><circle cx="424" cy="256" r="28"/><circle cx="424" cy="256" r="13"/><circle cx="528" cy="222" r="23"/><circle cx="528" cy="222" r="10"/><circle cx="520" cy="322" r="32"/><circle cx="520" cy="322" r="17"/></g></g>
+<g class="v" data-d="5"><circle class="metal s" cx="440" cy="268" r="68"/><path class="c1 s" d="M505 190a78 78 0 0 1 0 156z"/><circle cx="440" cy="268" r="40" class="s n th"/><path class="s n" d="M372 370h200"/></g>
+<!-- reference frames -->
+<g id="frames" class="s"><rect class="v c1" x="254" y="170" width="54" height="42"/><rect class="v" fill="#FBF8F2" x="316" y="160" width="46" height="58"/><rect class="v c2" x="260" y="226" width="46" height="58"/><rect class="v" fill="#FBF8F2" x="314" y="232" width="54" height="42"/><rect class="v c2" x="586" y="162" width="46" height="58"/><rect class="v" fill="#FBF8F2" x="642" y="172" width="54" height="42"/><rect class="v c1" x="586" y="234" width="54" height="42"/><rect class="v" fill="#FBF8F2" x="650" y="228" width="44" height="56"/></g>
+<!-- ceiling and floor -->
+<rect x="-4" y="-4" width="908" height="30" fill="#FBF8F2" class="s"/><rect class="floor" x="0" y="570" width="900" height="30"/><path class="s n" d="M0 571h900"/><path class="s n th" d="M0 586h900M90 571v15M300 571v15M510 571v15M720 571v15M190 586v14M400 586v14M610 586v14M820 586v14"/>
+<!-- bookshelf 3 ft x 7 ft -->
+<rect class="wood s" x="30" y="143" width="183" height="427"/><g class="wood2 s"><path d="M40 153h163v68H40zM40 229h163v68H40zM40 305h163v68H40zM40 381h163v62H40z"/></g><path class="wood s" d="M40 453h79v107H40zM124 453h79v107h-79z"/><g class="v" data-x="0" fill="url(#ja)"><path d="M46 459h67v95H46zM130 459h67v95h-67z"/></g><path class="s n" d="M112 500v16M131 500v16"/>
+<g class="s"><path class="c2" d="M62 221c-12-18-4-30 2-36h14c6 6 14 18 2 36z"/><path class="leaf" d="M71 185c-14-8-14-20-10-28c8 4 12 14 10 28zc10-6 14-14 14-24c-10 2-16 12-14 24z"/><path class="c1" d="M130 205h58v16h-58z"/><path class="wall" d="M136 191h48v14h-48z"/></g>
+<g class="s"><path class="c1" d="M46 247h12v50H46z"/><path class="wall" d="M58 241h14v56H58z"/><path class="c2" d="M72 251h10v46H72z"/><path class="rug" d="M82 244h13v53H82z"/></g>
+<g class="s v" data-s="2"><path class="c2" d="M95 249h12v48H95z"/><path class="c1" d="M107 240h14v57h-14z"/><path class="wall" d="M121 250h11v47h-11z"/><path class="rug" d="M132 244h13v53h-13z"/><path class="c1" d="M145 252h12v45h-12z"/><path class="c2" d="M157 242h14v55h-14z"/><path class="wall" d="M171 248h12v49h-12z"/></g>
+<g class="s v" data-s="3"><path class="c1" d="M48 335h44v38H48z"/><path class="c2" d="M100 345h28v28h-28z"/><circle class="rug" cx="114" cy="333" r="11"/></g>
+<g class="s v" data-s="0"><path class="c1" d="M138 361h58v12h-58z"/><path class="c2" d="M140 349h54v12h-54z"/><path class="rug" d="M138 337h58v12h-58z"/><path class="wall" d="M142 325h50v12h-50z"/></g>
+<g class="s v" data-s="5"><path class="c2" d="M46 97h74v46H46z"/><path class="n" d="M72 97v-9h22v9M58 97v46M108 97v46"/><path class="c1" d="M128 108h60v35h-60z"/><path class="n" d="M148 108v-8h20v8"/></g>
+<g class="s v" data-s="6"><path class="metal" d="M54 443c0-22 10-26 22-34c12 8 22 12 22 34z"/><path class="c1" d="M112 407h40v36h-40z"/><path class="c2" d="M158 415h38v28h-38z"/></g>
+<g class="s v" id="diya"><path class="metal" d="M150 291h40c-4 8-32 8-40 0z"/><path fill="#F0A840" d="M170 288c-8-8-2-14 0-20c4 6 8 12 0 20z"/></g>
+<!-- plant -->
+<g class="s"><path class="leaf" d="M884 470c-40-30-46-80-34-120c30 26 40 70 34 120zM886 470c-8-50 0-100 30-130c10 50 0 96-30 130zM882 476c-34-6-56-26-64-52c30 0 54 18 64 52z"/></g>
+<!-- rug, sofa, cushions -->
+<rect class="rug s" x="226" y="563" width="498" height="9"/>
+<g class="s"><path class="wood" d="M284 544h12v22h-12zM655 544h12v22h-12z"/><rect class="sofa" x="284" y="410" width="383" height="112" rx="14"/><path class="n th" d="M411 414v66M540 414v66"/><g class="v" data-p="5"><path class="n th" d="M330 414v66M370 414v66M450 414v66M498 414v66M580 414v66M622 414v66"/></g>
+<rect class="sofa" x="288" y="520" width="375" height="26"/><rect class="sofa" x="300" y="480" width="117" height="42" rx="8"/><rect class="sofa" x="417" y="480" width="117" height="42" rx="8"/><rect class="sofa" x="534" y="480" width="117" height="42" rx="8"/>
+<rect class="sofa" x="262" y="446" width="42" height="100" rx="13"/><rect class="sofa" x="647" y="446" width="42" height="100" rx="13"/>
+<g class="v sofa" data-p="3"><circle cx="279" cy="462" r="21"/><circle cx="672" cy="462" r="21"/><circle class="n th" cx="279" cy="462" r="9"/><circle class="n th" cx="672" cy="462" r="9"/></g>
+<g class="v" data-p="4"><path class="wood" d="M258 438h50v11h-50zM643 438h50v11h-50z"/></g>
+<rect class="c1" x="314" y="420" width="62" height="62" rx="5" transform="rotate(-8 345 451)"/><rect class="c2" x="372" y="432" width="50" height="50" rx="5" transform="rotate(7 397 457)"/><rect class="c1" x="580" y="422" width="60" height="60" rx="5" transform="rotate(8 610 452)"/>
+<g class="v" data-p="2"><rect class="c2" x="440" y="450" width="112" height="32" rx="16"/><path class="n th" d="M456 451v30M536 451v30"/></g></g>
+<!-- cat -->
+<g class="v" id="cat"><path fill="#1B211E" d="M552 482c-4-26 4-38 16-44l-2-18l10 8h12l10-8l-2 22c10 8 14 24 8 40c16 2 20-10 16-22c12 10 6 32-16 30h-44c-6 0-10-4-8-8z" transform="translate(-58 0)"/></g>
+<!-- accent chair, footstool -->
+<g class="s"><path class="wood" d="M748 516l-8 50h9l14-50zM852 516l8 50h-9l-14-50z"/><rect class="chair" x="744" y="396" width="112" height="100" rx="26"/><rect class="chair" x="734" y="474" width="132" height="44" rx="14"/></g>
+<g class="v s" id="stool"><rect class="c2" x="696" y="532" width="62" height="34" rx="9"/><path fill="#FBF8F2" d="M706 526h40v6h-40z"/></g>
+<!-- coffee table -->
+<g class="s"><path class="wood" d="M382 508h8v58h-8zM560 508h8v58h-8z"/><rect class="wood" x="364" y="497" width="222" height="12"/><g class="v" data-x="4"><rect x="364" y="497" width="222" height="12" fill="#F2EFE9"/><path class="n" stroke-width="1.4" d="M380 509l26-12M440 497l20 12M520 509l30-12"/></g><path class="wall" d="M462 489h52v8h-52z"/></g>
+<g class="v s" id="laptop"><path fill="#FBF8F2" d="M384 462h50v32h-50z"/><path d="M376 494h66v4h-66z" fill="#1B211E"/></g>
+<g class="v s" id="cups"><path fill="#FBF8F2" d="M524 484h14v13h-14zM546 484h14v13h-14zM568 484h14v13h-14z"/></g>
+<g class="v s" id="toys"><path class="c2" d="M592 540h27v26h-27z"/><path class="c1" d="M619 540h27v26h-27z"/><path class="metal" d="M605 514h27v26h-27z"/></g>
+<!-- sheen -->
+<g class="v" id="shine" fill="#fff" opacity=".4"><path fill-opacity=".38" d="M44 560L112 453h22L66 560zM130 560l60-95v36l-38 59zM250 400L440 30h46L250 486zM520 400L690 60v70L556 400z"/></g>
+<!-- light -->
+<rect id="amb" width="900" height="600" fill="#1B2A3A" opacity="0" style="mix-blend-mode:multiply"/>
+<g id="glow" opacity="0" fill="#FFD690"><rect x="0" y="26" width="900" height="9"/><path fill-opacity=".30" d="M0 26h900v46H0z"/><path fill-opacity=".42" d="M420 120h110l120 300H300z"/><path d="M42 155h5v66h-5zM196 155h5v66h-5zM42 231h5v66h-5zM196 231h5v66h-5zM42 307h5v66h-5zM196 307h5v66h-5zM42 383h5v60h-5zM196 383h5v60h-5z"/></g>
+<!-- pendants -->
+<g class="v s" data-d="0"><path class="n" d="M405 26v84M545 26v84"/><rect class="metal" x="382" y="110" width="186" height="10"/></g>
+<g class="v s" data-d="1"><path class="n" d="M424 26v50M476 26v76M526 26v40"/><g fill="#FFF6E2"><circle cx="424" cy="92" r="17"/><circle cx="476" cy="124" r="22"/><circle cx="526" cy="80" r="15"/></g></g>
+<g class="v s" data-d="2"><path class="n" d="M475 26v46"/><path class="metal" d="M462 72h26c2 22 24 24 26 48h-78c2-24 24-26 26-48z"/><path class="metal" d="M430 120h90v8h-90z"/><circle class="metal" cx="475" cy="134" r="7"/></g>
+<g class="v s" data-d="3"><path class="n" d="M475 26v84M475 104c-20 22-62 18-66-12M475 104c20 22 62 18 66-12M475 100c-10 16-30 14-33-8M475 100c10 16 30 14 33-8"/><path fill="#FFF6E2" d="M403 72h12v20h-12zM535 72h12v20h-12zM436 72h12v20h-12zM502 72h12v20h-12z"/><circle class="metal" cx="475" cy="116" r="8"/></g>
+<g class="v s" data-d="4"><path class="n" d="M475 26v30"/><ellipse fill="#FFF6E2" cx="475" cy="100" rx="78" ry="44"/><path class="n th" d="M402 84h146M397 100h156M402 116h146M420 132h110M420 68h110"/></g>
+<g class="v s" data-d="5"><path class="n" d="M475 26l-80 86M475 26l80 86M475 26v72"/><ellipse class="n" cx="475" cy="114" rx="86" ry="16"/><ellipse cx="475" cy="114" rx="86" ry="16" fill="none" stroke="#B8894D" stroke-width="5"/></g>
+<!-- one brass dimension line -->
+<g class="dim"><path d="M262 604v34M689 604v34" stroke-width="1.5"/><path class="draw" d="M390 627H262"/><path class="draw" d="M561 627H689"/><path d="M253 636l18-18M680 636l18-18"/></g><text class="dimt" x="475" y="637" text-anchor="middle">2134 mm</text>
+</svg>
+</div>
+<section id="q" class="welcome" aria-live="polite">
+<h1>Welcome <em>home</em>, Mr.&nbsp;and&nbsp;Mrs.&nbsp;Neve.</h1>
+<p>Thank you for choosing Airavarta to design your 3 BHK. Before we draw a single line, we want to know how you’d both like to live in it.</p>
+<p>Sit with this together and tap whatever feels right. The room changes as you go, and your answers become the start of your mood boards. Nothing is final yet.</p>
+<p class="by">Chirag Chincholikar, Airavarta Architects and Interiors</p>
+<div class="facts"><span><strong>15 questions</strong>mostly one tap</span><span><strong>About 4 min</strong>start to finish</span><span><strong>One brief</strong>until handover</span></div>
+<button class="txt" id="haveone">We already have a brief, open it</button>
+<div class="go"><button class="btn" id="start">Start with how it feels</button></div>
+</section>
+</main>
+<style>
+.help{color:var(--muted);margin-top:-8px}
+.grp{display:grid;gap:8px}.grp+.grp{margin-top:8px}.grp>strong{font-weight:600}.grp>strong span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.one{grid-template-columns:minmax(0,1fr)}
+.o{position:relative;min-height:50px;padding:11px 12px;background:none;border:1px solid var(--hair);color:var(--ink);font-weight:500;line-height:1.3;text-align:start;display:grid;align-content:center;gap:2px;transition:background .2s,color .2s}
+.o small{font-weight:400;font-size:14px;color:var(--muted)}@media(hover:hover){.o:hover{border-color:var(--ink)}}.o.pk{padding-right:30px}
+.o[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--plaster)}.o[aria-pressed=true] small{color:inherit;opacity:.8}
+.o .no{position:absolute;right:10px;top:8px;font:400 20px/1 "Instrument Serif",Georgia,serif}
+.never .o[aria-pressed=true]{background:none;color:var(--terra);border-color:var(--terra);text-decoration:line-through}.never .o.x[aria-pressed=true]{background:var(--ink);color:var(--plaster);border-color:var(--ink);text-decoration:none}
+.o.sw{padding:0;align-content:start;gap:0}.o.sw>span{padding:9px 12px 10px}.o.sw>span small{display:block}.o.sw i{display:flex;height:54px}.o.sw i u{flex:1}.o.sw i u:first-child{flex:2.2}
+.o.wd{padding:0;gap:0}.o.wd>span{padding:9px 12px}.o.wd svg{display:block;width:100%;height:40px}.o.wd.tx svg{height:66px}.o.wd.tx .no{background:var(--ink);padding:5px 8px;right:0;top:0}
+.step{display:grid;grid-template-columns:1fr 48px 44px 48px;align-items:center;border-bottom:1px solid var(--hair);padding:4px 0;text-align:center}.step span{text-align:start;font-weight:500}.step button{height:48px;background:none;border:1px solid var(--hair);color:var(--ink);font-size:22px;line-height:1}.step output{font:400 28px/1 "Instrument Serif",Georgia,serif}
+.how{margin:0;padding:14px 16px;background:var(--deep);display:grid;gap:8px}.how p{display:block}
+textarea{width:100%;min-height:84px;padding:12px;background:none;color:var(--ink);border:1px solid var(--hair);font-size:16px;line-height:1.5;resize:vertical}label{font-weight:600;display:grid;gap:8px}label span{font-weight:400;color:var(--muted);font-size:14px}
+nav{position:sticky;bottom:0;background:var(--plaster);display:grid;grid-template-columns:auto 1fr;gap:16px;padding:12px 0 14px;margin-top:4px;border-top:1px solid var(--hair);z-index:2}nav .txt{padding-inline:4px 8px}
+/* brief */
+.board{display:grid;gap:10px}.board figure{margin:0;border:1px solid var(--hair)}.board figcaption{padding:10px 12px;font-size:14px;color:var(--muted)}.board figcaption strong{display:block;font-size:16px;color:var(--ink);font-weight:600}.chips,.mats{display:flex;height:96px}.chips u{flex:1}.chips u:first-child{flex:2.4}.mats svg{flex:1;height:96px;width:0}.board figure>svg{display:block;width:100%;height:110px}
+.brief{gap:22px!important}.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink)}.tb div{padding:9px 12px;border-bottom:1px solid var(--hair)}.tb div:nth-child(odd){border-right:1px solid var(--hair)}.tb div:nth-last-child(-n+2){border-bottom:0}.tb span{display:block;font-size:13px;color:var(--muted)}
+.send{display:grid;gap:10px;padding:16px;background:var(--deep)}.send .two{display:grid;gap:8px}
+.rows{margin:0}.rows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;border-bottom:1px solid var(--hair);padding:9px 0;align-items:start}.rows dt{font-size:14px;color:var(--muted)}.rows dd{margin:0;font-weight:500;grid-column:1}.rows button{grid-row:1/span 2;grid-column:2;font-size:14px}
+.sec{display:grid;gap:8px}.talk{margin:0;padding:0 14px;list-style:none;border:1px solid var(--terra)}.talk li{padding:10px 0;border-bottom:1px solid var(--hair)}.talk li:last-child{border:0}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-bottom:1px solid var(--hair);padding:12px 0;align-items:center}.stage p{font-size:14px;color:var(--muted);grid-column:1}.stage strong{font-weight:600}.stage button{grid-column:2;grid-row:1/span 2;min-height:44px;padding:8px 12px;background:none;border:1px solid var(--hair);color:var(--ink);font-weight:500;font-size:14px}.stage button[aria-pressed=true]{border-color:var(--sage);color:var(--sage);font-weight:600}.stage a{grid-column:1/-1;color:var(--sage);font-size:14px;padding:6px 0}
+.rev{margin:0;padding:0;list-style:none}.rev li{border-bottom:1px solid var(--hair);padding:9px 0}.rev span{color:var(--muted);font-size:14px;display:block}
+.sign{font:400 30px/1.1 "Instrument Serif",Georgia,serif;padding:12px 0 8px}
+.note{font-size:14px;color:var(--muted)}.bar{padding:12px 14px;border:1px solid var(--brass);display:grid;gap:6px}
+@media(min-width:900px){.send .two{grid-template-columns:1fr auto}}
+@media(max-width:319px){.opts,.opts.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+{
+const PAGE='https://chincholikar7.github.io/airavarta/brief/neve/';
+/* on its own website the page can share or download files; inside the Claude viewer it cannot, so it links here instead */
+let OWN=true;try{OWN=window.top===window.self}catch(e){OWN=false}
+const canFiles=()=>{try{return matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}};
+const CLIENT='Mr. and Mrs. Neve', JOB='AIR 2612-17', KEY='airavarta-brief-2612-17';
+const ROOMS=['Entrance','Living and dining','Kitchen','Master bedroom','Kids\u2019 bedroom','Parents\u2019 bedroom','Balcony'];
+/* palettes: wall, panel, sofa, chair, cushion 1, cushion 2, rug, curtain */
+const PAL=[
+['Sand and terracotta','#EBDCC6','#DDBFA0','#DCC7A8','#B4573A','#B4573A','#8C6A45','#C9A57C','#E6D3B8'],
+['Ivory and olive','#F1E8D6','#C9C3A0','#E6D9BF','#7B7F52','#7B7F52','#C08A4A','#D3C3A0','#EADFC8'],
+['Peach and cream','#F5E2D3','#E6B99E','#F1E6D5','#D08C6C','#D08C6C','#A86450','#E3C3AC','#F2DDCB'],
+['Mustard and cocoa','#EFE0C4','#8A6248','#D2B48E','#D3A03A','#D3A03A','#5E4030','#B98E62','#E5D2AE'],
+['Mist and ink blue','#E1E6E8','#2F4A60','#C6CFD4','#2F4A60','#2F4A60','#8FA6B5','#B5C0C6','#D5DDE1'],
+['Sage and white','#EAEFE9','#9DB09E','#DDE3DA','#6E8870','#6E8870','#B9C8B8','#C6D0C4','#E0E7DE'],
+['Grey and charcoal','#E4E5E5','#5A6063','#B1B6B8','#3E4346','#3E4346','#D5D8D9','#8D9396','#D3D6D7'],
+['Powder blue and teal','#E1EBED','#3F7478','#D2DFE2','#3F7478','#3F7478','#A9C4C8','#B7CDD1','#D5E3E6'],
+['Greige and white','#E9E5DD','#C6BDAF','#D8D1C5','#8E8374','#8E8374','#F4F1EA','#BDB3A4','#E1DBD0'],
+['White and natural wood','#F4F2ED','#E2DDD2','#DEDAD0','#A9937A','#A9937A','#5E7564','#CFC7B8','#ECE8DF'],
+['Taupe and blush','#EBE2DB','#B79E90','#D7C8BD','#C58F84','#C58F84','#8B7468','#CDB9AD','#E5D8CF'],
+['Stone and forest','#E7E4DA','#3F5546','#D2CDBE','#3F5546','#3F5546','#A78B5D','#B9B39F','#DDD8CA']];
+const TMP=[['','#F3E5D0','#E9D2B4','#F0DEC4','#DDB48F','#DDB48F','#E9CFAE','#E0C5A0','#F0DEC4'],['','#E6EBED','#CBD6DB','#DEE5E8','#A7BAC4','#A7BAC4','#C9D5DB','#C3CFD5','#DEE5E8'],['','#EEEAE2','#DAD3C6','#E6E1D6','#BDB3A2','#BDB3A2','#D8D0C2','#CFC7B8','#E6E1D6']];
+const WOODS=[['Light oak','#D6B78C','#BC9868'],['Honey teak','#B98047','#95602D'],['Walnut','#74503A','#543722'],['Mostly painted','#ECE7DD','#D5CDBE']];
+const O=s=>s.split('|').map(x=>x.split('~'));
+/* t: one, multi, pick (ordered, max). x: index of the "none" option */
+const Q=[
+{id:'feel',ch:'Taste',live:1,h:'How should your home *feel*?',p:'Pick one each, or agree on one.',g:[{k:'feel',l:'Feel',t:'pick',max:2,o:O('Calm and uncluttered~Clean lines, hidden storage|Warm and modern~Wood, curves, soft light|Indian at heart~Arches, jaali, brass|Classic and elegant~Mouldings and symmetry|Natural and earthy~Cane, linen, plants|Bold and rich~Dark stone and metal')}]},
+{id:'temp',ch:'Taste',live:1,auto:1,h:'Warm or *cool*?',p:'This sets the base for every room.',g:[{k:'temp',l:'Warm or cool',t:'one',c:'temp',o:O('Warm~Cream, brown, terracotta|Cool~Grey, blue, green|In between~Soft neutrals')}]},
+{id:'pal',ch:'Taste',live:1,auto:1,h:'Which *colours* are yours?',p:'Tap through them and watch the room.',g:[{k:'pal',l:'Colours',t:'one',c:'pal',o:PAL.map(p=>[p[0]])}]},
+{id:'wood',ch:'Taste',live:1,auto:1,h:'What kind of *wood*?',p:'For wardrobes, the kitchen and panelling.',g:[{k:'wood',l:'Wood',t:'one',c:'wood',o:WOODS.map(w=>[w[0]])},{k:'shine',l:'Surface',n:'And the surface?',t:'one',c:'three',o:O('Matt|Glossy|A mix')}]},
+{id:'tex',ch:'Taste',h:'Which *textures* feel right?',p:'Pick up to three. You\u2019ll finalise them on your mood board.',g:[{k:'tex',l:'Textures',t:'pick',max:3,c:'tex',o:O('Cane weave|Fluted wood|Linen and cotton|Velvet|Marble|Brass and metal|Limewash paint|Rough stone')}]},
+{id:'light',ch:'Taste',live:1,auto:1,h:'How do you like your *evenings*?',p:'We plan lights and switches around this.',g:[{k:'light',l:'Lighting',t:'one',c:'one',o:O('Warm and cosy~Soft yellow light|Bright and clear~White light, every corner lit|Changes with the mood~Bright for work, dim for dinner')}]},
+{id:'avoid',ch:'Taste',h:'What should we *never* do?',p:'Tap everything you dislike.',g:[{k:'avoid',l:'Never',t:'multi',c:'never',x:10,o:O('Glossy surfaces|Dark walls|Loud colours|Open shelves|Heavy false ceiling|Wallpaper|Too many spotlights|Carved details|Low furniture|Visible handles|Nothing, surprise us')}]},
+{id:'family',ch:'Family',h:'Who are we *designing* for?',p:'Everyone who will use the home.',g:[{k:'adults',l:'Adults',t:'num'},{k:'kids',l:'Children',t:'num'},{k:'elders',l:'Parents or elders',t:'num'},{k:'ages',l:'Children\u2019s ages',n:'How old are the children?',t:'multi',if:a=>a.kids>0,o:O('Under 5|5 to 10|11 to 15|16 and above')},{k:'stay',l:'Parents or elders',n:'Do the elders live with you?',t:'one',if:a=>a.elders>0,o:O('Live with us|Visit often')},{k:'also',l:'Also at home',n:'Is any of this true?',t:'multi',o:O('We have pets|Someone works from home|Guests stay over often|House help comes daily')}]},
+{id:'prior',ch:'Family',h:'What matters *most*?',p:'Pick three, most important first.',g:[{k:'prior',l:'Matters most',t:'pick',max:3,o:O('How it looks|Lots of storage|Easy to clean|Lasts for years|Comfort|Safe for kids and elders|Moving in on time')}]},
+{id:'store',ch:'Family',h:'What needs a *place*?',p:'Tap what you have a lot of.',g:[{k:'store',l:'Storage for',t:'multi',o:O('Sarees and ethnic wear|Shoes|Books|Toys|Kitchen appliances|Suitcases|Festival decor|Extra bedding|Files and documents|Sports or gym gear')}]},
+{id:'rooms',ch:'Rooms',h:'One tap for every *room*.',p:'Two if you can\u2019t choose. What we have planned is under each name.',g:[
+ {k:'r0',l:ROOMS[0],n:'Entrance',s:'Shoe rack with seating, wall panelling, safety door. When the door opens, you see:',t:'pick',max:2,o:O('Art or wallpaper|A lamp or deity niche|A mirror and soft light|Clean and plain')},
+ {k:'r1',l:ROOMS[1],n:'Living and dining',s:'Sofa, two accent chairs, TV wall, bookshelf, dining panelling. Mostly for:',t:'pick',max:2,o:O('TV and movies|Family and guests|Reading and quiet|Kids playing')},
+ {k:'r2',l:ROOMS[2],n:'Kitchen',s:'Base, wall and tall units, lofts, new counter. At home there is:',t:'pick',max:2,o:O('Full cooking daily|Light cooking|A cook who comes in|Baking and trying things')},
+ {k:'r3',l:ROOMS[3],n:'Master bedroom',s:'Hydraulic bed, two wardrobes, study, dresser. The mood:',t:'pick',max:2,o:O('Hotel calm|Soft and cosy|Bright and airy|Dark and rich')},
+ {k:'r4',l:ROOMS[4],n:'Kids\u2019 bedroom',s:'Sofa cum bed, wardrobe, study, dresser. The idea:',t:'pick',max:2,o:O('Grows with them|Playful colours|A theme they love|Study comes first')},
+ {k:'r5',l:ROOMS[5],n:'Parents\u2019 bedroom',s:'Hydraulic bed, wardrobe, dresser, side tables. Most useful:',t:'pick',max:2,o:O('Easy to move around|Good reading light|Extra storage|A TV in the room')},
+ {k:'r6',l:ROOMS[6],n:'Balcony',s:'Standing bar unit with lights. Mostly for:',t:'pick',max:2,o:O('Evenings with friends|Morning chai|Plants|Drying clothes')}]},
+{id:'own',ch:'Rooms',h:'What is *coming* with you?',p:'Things you own or will buy. We draw the exact space for each.',g:[{k:'own',l:'Bringing along',t:'multi',x:11,o:O('Fridge|Washing machine|Dishwasher|Microwave or oven|Water purifier|TV|Sofa|Dining table|Bed or mattress|AC units|Treadmill or gym|Nothing, all new')}]},
+{id:'pooja',ch:'Rooms',auto:1,h:'Pooja and *vastu*?',p:'So we place things right the first time.',g:[{k:'pooja',l:'Pooja space',n:'Pooja space',t:'one',c:'three',o:O('A proper mandir|A small shelf|Not needed')},{k:'vastu',l:'Vastu',n:'Vastu',t:'one',c:'three',o:O('Follow it fully|Where possible|Not needed')}]},
+{id:'refs',ch:'References',h:'Show us what you\u2019ve *saved*.',p:'Screenshots, Pinterest, Instagram, a friend\u2019s home. Which rooms do you have pictures for?',g:[{k:'refs',l:'Pictures for',t:'multi',x:8,o:O(ROOMS.join('|')+'|The whole home|None yet')},{k:'love',l:'What you love in them',n:'What do you love in them?',t:'multi',if:a=>(a.refs||[]).some(i=>i<8),o:O('Colours|Furniture|Lighting|Storage ideas|Ceiling|Wall design|The overall mood')}]},
+{id:'work',ch:'Working together',h:'How shall we *work* together?',p:'Last one.',g:[{k:'yes',l:'Final decision',n:'Who gives the final yes?',t:'one',c:'three',o:O('Either of us|Both of us together|The whole family')},{k:'time',l:'Best time to talk',n:'Best time to talk?',t:'one',o:O('Mornings|Afternoons|Evenings|Weekends')},{k:'date',l:'Date to plan around',n:'Is there a date to plan around?',t:'one',o:O('No fixed date|Yes, we\u2019ll share it in the group')}]}];
+const G=Q.flatMap(q=>q.g), N=Q.length;
+const STAGES=[['Colour palettes',['temp','pal']],['Materials and textures',['wood','shine','tex']],['Lighting mood',['light']],['Working drawings',['store','vastu']],['Site work',['avoid']],['Handover',['prior']]], STW=STAGES.length*3;
+const DEMO=[{feel:[1],pal:0,temp:0,wood:1,light:0,store:[2,5]},{feel:[0,4],pal:5,temp:1,wood:0,light:1,store:[2]},{feel:[2],pal:1,temp:0,wood:2,light:2,store:[2,6]},{feel:[5],pal:4,temp:1,wood:2,light:2,store:[2]},{feel:[3],pal:10,temp:2,wood:3,light:0,store:[2,0]}];
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const em=s=>esc(s).replace(/\*(.+?)\*/,'<em>$1</em>');
+let S={a:{},note:'',noteSent:'',hist:[],st:STAGES.map(()=>0),at:-1}, alt=null, ready=null, edit=false, demo=0, timer=0, flash='';
+/* dates are whole local days since 1 Jan 2026 */
+const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)};
+const day=n=>new Date(Date.UTC(2026,0,1+n)).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+/* compact code: lets the WhatsApp message rebuild the brief on any phone */
+const b36=(n,w)=>Math.max(0,n|0).toString(36).padStart(w,'0').slice(-w);
+const radix=g=>g.t=='num'?[10]:g.t=='one'?[g.o.length+1]:g.t=='pick'?Array(g.max).fill(g.o.length+1):[2**g.o.length], LEN=(G.flatMap(radix).reduce((n,x)=>n*BigInt(x),1n)-1n).toString(36).length;
+const enc=a=>G.flatMap(g=>{const v=a[g.k];return radix(g).map((x,i)=>[x,g.t=='num'?v||0:g.t=='one'?(v==null?0:v+1):g.t=='pick'?(v&&v[i]!=null?v[i]+1:0):(v||[]).reduce((m,j)=>m|1<<j,0)])}).reduce((n,[x,v])=>n*BigInt(x)+BigInt(v),0n).toString(36).padStart(LEN,'0');
+const dec=c=>{let n=0n;for(const x of c)n=n*36n+BigInt(parseInt(x,36));const a={};for(const g of [...G].reverse()){const v=radix(g).reverse().map(x=>{const d=Number(n%BigInt(x));n/=BigInt(x);return d}).reverse();if(g.t=='num'){if(v[0])a[g.k]=v[0]}else if(g.t=='one'){if(v[0])a[g.k]=v[0]-1}else{const l=g.t=='pick'?[...new Set(v.filter(Boolean).map(x=>x-1))]:g.o.map((_,i)=>i).filter(i=>v[0]>>i&1);if(l.length)a[g.k]=l}}return a};
+/* briefs saved or sent from the first version of this page used a longer code: still read them */
+const wid=g=>g.t=='pick'?g.max:g.t=='multi'?Math.ceil(g.o.length*Math.log(2)/Math.log(36)):1, OLD=G.reduce((n,g)=>n+wid(g),0);
+const decOld=c=>{const a={};let p=0;for(const g of G){const w=wid(g),t=c.substr(p,w),n=parseInt(t,36);p+=w;if(g.t=='num'){if(n)a[g.k]=Math.min(n,9)}else if(g.t=='one'){if(n&&n<=g.o.length)a[g.k]=n-1}else{const l=g.t=='pick'?[...new Set([...t].map(x=>parseInt(x,36)).filter(x=>x&&x<=g.o.length).map(x=>x-1))]:g.o.map((_,i)=>i).filter(i=>n>>i&1);if(l.length)a[g.k]=l}}return a};
+const fresh=h=>h.c.length==OLD?{...h,c:enc(decOld(h.c))}:h;
+/* the viewer passes at most 128 characters after the #, so the link carries the last three versions */
+const code=(hist,st)=>{const cut=Math.max(0,hist.length-3);return'avn1-'+b36(cut,1)+st.map(n=>b36(n,3)).join('')+hist.slice(cut).map(h=>'-'+b36(h.d,3)+h.c).join('')};
+const uncode=s=>{const at=w=>String(s).toLowerCase().match(new RegExp('avn1-([0-9a-z])([0-9a-z]{'+STW+'})((?:-[0-9a-z]{'+w+'})+)(?![0-9a-z-])')),m=at(LEN+3)||at(OLD+3);if(!m)return null;const off=parseInt(m[1],36),hist=m[3].slice(1).split('-').map(x=>fresh({d:parseInt(x.slice(0,3),36),c:x.slice(3)}));return{off,hist,st:m[2].match(/.{3}/g).map(x=>parseInt(x,36))}};
+const open=(s)=>{const u=uncode(s);if(!u)return null;const hist=[...Array.from({length:u.off},()=>({d:u.hist[0].d,c:u.hist[0].c,gap:1})),...u.hist],n=String(s).match(/^Note: (.+)$/m),note=n?n[1].trim():'';return{a:dec(hist[hist.length-1].c),note,noteSent:note,hist,st:u.st,at:N}};
+/* words */
+const shown=(g,a)=>!g.if||g.if(a);
+const val=(g,a)=>{const v=a[g.k];if(!shown(g,a))return'';if(g.t=='num')return v?String(v):'';if(v==null||(Array.isArray(v)&&!v.length))return'';return(Array.isArray(v)?v:[v]).map(i=>g.o[i][0]).join(', ')};
+const full=(g,a)=>val(g,a), by=k=>G.find(g=>g.k==k);
+const people=a=>[['adults','adult','adults'],['kids','child','children'],['elders','elder','elders']].filter(([k])=>a[k]).map(([k,o,m])=>a[k]+' '+(a[k]==1?o:m)).join(', ');
+const rows=(q,a)=>{const r=[];if(q.id=='family'){const p=people(a);if(p)r.push(['Living here',p])}for(const g of q.g){if(g.t=='num')continue;const v=val(g,a);if(v)r.push([g.l,v])}return r};
+const diff=(x,y)=>{const out=[];if(people(x)!=people(y))out.push('People: '+(people(x)||'not set')+' to '+(people(y)||'not set'));for(const g of G){if(g.t=='num')continue;const p=val(g,x),n=val(g,y);if(p!=n)out.push(g.l+': '+(p||'not set')+' to '+(n||'not set'))}return out};
+const last=()=>S.hist[S.hist.length-1];
+const changes=()=>{if(!S.hist.length)return[];const c=diff(dec(last().c),S.a);if(S.note!=S.noteSent)c.push('Your note');return c};
+const talk=a=>{const t=[],av=a.avoid||[],f=a.feel||[],own=a.own||[];
+ if(av.includes(0)&&a.shine>0)t.push('You like some gloss, and glossy surfaces are on your never list. Which surfaces can shine?');
+ if(av.includes(1)&&(f.includes(5)||(a.r3||[]).includes(3)))t.push('You like a dark, rich look but no dark walls. We could keep the dark for furniture.');
+ if(av.includes(7)&&(f.includes(2)||f.includes(3)))t.push('Your style often uses carving, and you don\u2019t want it. How plain should it be?');
+ if(av.includes(3))t.push('The living room bookshelf: open, or behind shutters?');
+ if(av.includes(4))t.push('A false ceiling is planned. Let\u2019s agree how simple it should be.');
+ if(av.includes(5))t.push('Wallpaper is planned at the entrance and in the kids\u2019 bedroom. What would you like there instead?');
+ if(own.includes(6))t.push('You are bringing a sofa, and a new 7 ft sofa is planned. Which one stays?');
+ if(own.includes(8))t.push('Please share your mattress size, so the beds match it.');
+ const sz=own.filter(i=>![6,8,11].includes(i)).map(i=>by('own').o[i][0]);if(sz.length)t.push('Please share the size or model of: '+sz.join(', ')+'.');
+ if(a.pooja===0||a.pooja===1)t.push('Which wall or corner should the pooja space take?');
+ if(a.vastu===0)t.push('Please share your vastu notes before we fix the beds, stove and mandir.');
+ if(a.date===1)t.push('Please share the date you have in mind.');
+ return t};
+const message=()=>{const ch=changes(),first=!S.hist.length,h=first||ch.length?[...S.hist,{d:today(),c:enc(S.a)}]:S.hist,r=h.length-1,L=[];
+ L.push('*Home brief: '+CLIENT+'*','Airavarta, '+JOB+', R'+r+', '+day(h[r].d),'');
+ if(ch.length)L.push('*Changed in R'+r+'*',...ch.map(x=>'- '+x),'');
+ let c='';for(const q of Q){const w=rows(q,S.a);if(!w.length)continue;if(q.ch!=c){if(c)L.push('');L.push('*'+q.ch+'*');c=q.ch}w.forEach(([l,v])=>L.push(l+': '+v))}
+ const t=talk(S.a);if(t.length)L.push('','*To talk about*',...t.map(x=>'- '+x));
+ const st=STAGES.map((s,i)=>S.st[i]?s[0]+' ('+day(S.st[i])+')':'').filter(Boolean);if(st.length)L.push('','*Approved so far*',st.join(', '));
+ if(S.note.trim())L.push('','Note: '+S.note.trim().replace(/\s+/g,' '));
+ L.push('',(PAGE?'Open this brief: '+PAGE+'#':'Brief code: ')+code(h,S.st));return{text:L.join('\n'),hist:h}};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+/* keep */
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.a&&Array.isArray(s.hist)&&Array.isArray(s.st)?s:null}catch(e){return null}};
+/* the room */
+const room=$('#room'), on=(sel,f)=>room.querySelectorAll(sel).forEach(e=>e.classList.toggle('on',!!f(e)));
+const paint=a=>{const f=a.feel||[],p=a.pal!=null?PAL[a.pal]:a.temp!=null?TMP[a.temp]:null,line=!p,t=a.pal!=null?a.pal>>2:a.temp,w=a.wood!=null?WOODS[a.wood]:null,set=(k,v)=>v?room.style.setProperty('--'+k,v):room.style.removeProperty('--'+k);
+ ['wall','wall2','sofa','chair','c1','c2','rug','curt'].forEach((k,i)=>set(k,p&&p[i+1]));
+ set('wood',w?w[1]:p&&['#E6D5BA','#DCDCD6','#E2D9C9'][t]);set('wood2',w?w[2]:p&&['#D6C2A2','#CACBC6','#D2C7B5'][t]);
+ set('floor',p&&['#D9C4A6','#CBD0D2','#D7D0C4'][t]);set('metal',p&&['#C39350','#A7AFB2','#C39350'][t]);set('leaf',p&&(a.pal!=null?'#6E8A6A':'#B9C7B0'));
+ set('panel',f.length?[p&&p[2],w?w[1]:p&&['#E6D5BA','#DCDCD6','#E2D9C9'][t],p&&p[2],p&&p[2],p&&p[1],line?'#CFC5B4':'#45423D'][f[0]]:p&&p[2]);
+ const L=a.light;set('sky',L==0?'#F1C08A':L==2?'#2B3D55':p?'#CFE3EA':null);set('bld',L==0?'#D9A06C':L==2?'#1E2C40':p?'#B7CDD6':null);
+ const amb=$('#amb'),gl=$('#glow');amb.setAttribute('fill',L==0?'#F2C07C':'#8A7370');amb.style.opacity=L==0?.3:L==2?.85:0;gl.setAttribute('fill',L==1?'#FFFFFF':'#FFD690');gl.style.opacity=L==null?0:L==1?.75:.9;
+ const d=f[1]!=null?f[1]:f[0];on('[data-p]',e=>f.length&&+e.dataset.p==f[0]);on('[data-d]',e=>f.length&&+e.dataset.d==d);
+ on('[data-s]',e=>(a.store||[]).includes(+e.dataset.s));on('[data-x]',e=>(a.tex||[]).includes(+e.dataset.x));on('#diya',()=>a.pooja===0||a.pooja===1);on('#shine',()=>a.shine>0);
+ on('#toys',()=>a.kids>0);on('#stool',()=>a.elders>0);const al=a.also||[];on('#cat',()=>al.includes(0));on('#laptop',()=>al.includes(1));on('#cups',()=>al.includes(2));
+ const rf=(a.refs||[]).filter(i=>i<8);on('#frames rect',e=>rf.includes([...e.parentNode.children].indexOf(e)))};
+/* views */
+const q=$('#q'), WELCOME=q.innerHTML;
+const prog=n=>{const e=$('#prog');e.querySelector('i').style.width=n/N*100+'%';e.querySelectorAll('b')[1].style.left=n/N*100+'%';e.setAttribute('aria-valuenow',n)};
+const palSet=a=>a.temp==0?[0,1,2,3]:a.temp==1?[4,5,6,7]:a.temp==2?[8,9,10,11]:[0,1,4,5,8,9];
+const grain=(w,i)=>'<svg viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><rect width="160" height="40" fill="'+w[1]+'"/>'+(i==3?'':'<path d="M0 8c40-6 80 6 160 0M0 17c50 5 90-6 160 2M0 27c30-4 100 6 160-1M0 35c60 4 90-3 160 1" fill="none" stroke="'+w[2]+'" stroke-width="1.6"/>')+'</svg>';
+/* texture swatches, each a small repeating drawing */
+const TEX=[['Cane weave','#E0C592',18,18,'<path d="M0 0L18 18M18 0L0 18M9 0V18M0 9H18" stroke="#8C6A35" stroke-width="1.7"/><circle cx="9" cy="9" r="2.4" fill="#5E4520"/>'],['Fluted wood','#B98047',16,10,'<path d="M2 0V10" stroke="#5E3A18" stroke-width="2.6"/><path d="M9 0V10" stroke="#E5B27A" stroke-opacity=".7" stroke-width="3.4"/>'],['Linen and cotton','#E6DCC9',8,8,'<path d="M0 2H8M0 6H8" stroke="#B9AA8E" stroke-width="1.1"/><path d="M2 0V8M6 0V8" stroke="#CDBFA5" stroke-width="1.1"/>'],['Velvet','#4C6A5C',60,10,'<path d="M8 0V10" stroke="#8FB09F" stroke-opacity=".35" stroke-width="12"/><path d="M36 0V10" stroke="#1E332A" stroke-opacity=".4" stroke-width="18"/>'],['Marble','#F2EFE9',150,66,'<path d="M-4 50C30 44 42 20 76 22S120 4 154 6M40 38C56 46 70 60 96 70M84 22C100 34 130 30 154 44" fill="none" stroke="#8D8A86" stroke-width="1.8"/><path d="M0 14C20 12 30 2 44 -4M104 30C112 44 118 52 120 70" fill="none" stroke="#C9A868" stroke-width="1.4"/>'],['Brass and metal','#C39350',70,9,'<path d="M0 1.5H44M20 4.5H70M0 7.5H30" stroke="#F0CE93" stroke-width="1"/><path d="M50 1.5H70M0 4.5H14M36 7.5H70" stroke="#8A6128" stroke-width="1"/>'],['Limewash paint','#DCC4A8',150,66,'<path d="M0 10C30 0 60 22 92 12S140 8 150 16V34C120 44 90 24 58 36S14 40 0 30Z" fill="#EAD8C1" fill-opacity=".8"/><path d="M20 50C50 42 84 60 120 48S150 56 150 56V66H10Z" fill="#CBAE8C" fill-opacity=".55"/>'],['Rough stone','#B5AA9A',96,44,'<path d="M0 0H38V20H0ZM42 0H92V14H42ZM42 18H70V42H42ZM74 18H96V42H74ZM0 24H38V42H0Z" fill="#CFC5B5" stroke="#857A69" stroke-width="1.6"/>']];
+let uid=0;const tex=i=>{const t=TEX[i],d='tx'+(++uid);return'<svg aria-hidden="true"><defs><pattern id="'+d+'" width="'+t[2]+'" height="'+t[3]+'" patternUnits="userSpaceOnUse">'+t[4]+'</pattern></defs><rect width="100%" height="100%" fill="'+t[1]+'"/><rect width="100%" height="100%" fill="url(#'+d+')"/></svg>'};
+const opt=(g,i,a)=>{const v=a[g.k],sel=Array.isArray(v)?v.includes(i):v===i,[t,s]=g.o[i],no=g.t=='pick'&&sel&&g.max>1?'<span class="no">'+(v.indexOf(i)+1)+'</span>':'',at='data-k="'+g.k+'" data-i="'+i+'" id="o-'+g.k+'-'+i+'" aria-pressed="'+sel+'"';
+ if(g.c=='pal'||g.c=='temp'){const p=g.c=='pal'?PAL[i]:[0,...[['#EBDCC6','#DDBFA0','#B4573A','#8C6A45'],['#E1E6E8','#8FA6B5','#6E8870','#2F4A60'],['#EEEAE2','#D8D1C5','#B7AC9B','#8E8374']][i]],c=g.c=='pal'?[p[1],p[2],p[3],p[4],p[6]]:p.slice(1);return'<button class="o sw" '+at+'><i>'+c.map(x=>'<u style="background:'+x+'"></u>').join('')+'</i><span>'+esc(t)+(s?'<small>'+esc(s)+'</small>':'')+'</span></button>'}
+ if(g.c=='tex')return'<button class="o wd tx" '+at+'>'+tex(i)+'<span>'+esc(t)+'</span>'+no+'</button>';
+ if(g.c=='wood')return'<button class="o wd" '+at+'>'+grain(WOODS[i],i)+'<span>'+esc(t)+'</span></button>';
+ return'<button class="o'+(g.x===i?' x':'')+(g.t=='pick'?' pk':'')+'" '+at+'>'+esc(t)+(s?'<small>'+esc(s)+'</small>':'')+no+'</button>'};
+const group=g=>{if(!shown(g,S.a))return'';if(g.t=='num')return'<div class="step"><span>'+esc(g.l)+'</span><button data-n="'+g.k+'" data-by="-1" id="m-'+g.k+'" aria-label="Fewer: '+esc(g.l)+'">\u2212</button><output id="v-'+g.k+'">'+(S.a[g.k]||0)+'</output><button data-n="'+g.k+'" data-by="1" id="p-'+g.k+'" aria-label="More: '+esc(g.l)+'">+</button></div>';
+ const list=g.c=='pal'?palSet(S.a):g.o.map((_,i)=>i),cls=g.c=='three'||g.c=='temp'?'three':g.c=='one'?'one':g.c=='never'?'never':'';
+ return'<div class="grp" id="g-'+g.k+'">'+(g.n?'<strong>'+esc(g.n)+(g.s?'<span>'+esc(g.s)+'</span>':'')+'</strong>':'')+'<div class="opts '+cls+'" role="group" aria-label="'+esc(g.n||g.l)+'">'+list.map(i=>opt(g,i,S.a)).join('')+'</div></div>'};
+const done=x=>x.g.some(g=>val(g,S.a)), all=x=>x.g.every(g=>!shown(g,S.a)||val(g,S.a));
+const refText=()=>{const v=(S.a.refs||[]).filter(i=>i<8).map(i=>by('refs').o[i][0]);return'References for our home'+(v.length?': '+v.join(', '):'')+'. Sending the pictures here, with the room name under each one.'};
+const extra=x=>x.id=='refs'?'<div class="how"><p>Send them to our WhatsApp group with the room name under each picture. Two or three per room is plenty, and one you dislike helps too.</p><a class="btn line" id="reflink" target="_blank" rel="noopener" href="'+esc(wa(refText()))+'">Open WhatsApp</a></div>':x.id=='work'?'<label for="note">Anything else we should know?<span>Optional. A story, a worry, a must-have.</span><textarea id="note" maxlength="400"></textarea></label>':'';
+const nextText=x=>edit?'Done':S.at==N-1?'See my brief':done(x)?'Next':'Skip';
+const step=()=>{const x=Q[S.at];document.body.className=x.live?'live':'nopic';if(['family','store','pooja','refs'].includes(x.id))document.body.className='live small';
+ $('#count').textContent=edit?'Changing one answer':x.ch+', '+(S.at+1)+' of '+N;prog(S.at+1);q.className='';
+ q.innerHTML='<h2 tabindex="-1">'+em(x.h)+'</h2><p class="help">'+esc(x.p)+'</p>'+'<div id="groups">'+x.g.map(group).join('')+'</div>'+extra(x)+'<nav><button class="txt" id="back">'+(edit?'Cancel':'Back')+'</button><button class="btn" id="next">'+nextText(x)+'</button></nav>';
+ const n=$('#note');if(n)n.value=S.note;paint(S.a)};
+const cap=(l,v)=>'<figcaption><strong>'+l+'</strong>'+esc(v||'We\u2019ll suggest this one')+'</figcaption>';
+const palOf=a=>a.pal!=null?PAL[a.pal]:TMP[a.temp!=null?a.temp:2];
+const lightSvg=a=>{const L=a.light,glow=L==1?'#FFFFFF':'#FFD27F',wall=palOf(a)[1];return'<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect width="300" height="130" fill="'+wall+'"/>'+(L==2?'<rect width="300" height="130" fill="#3A2C2C" fill-opacity=".62"/>':L==0?'<rect width="300" height="130" fill="#E8A552" fill-opacity=".28"/>':'')+'<g fill="'+glow+'"><path fill-opacity="'+(L==1?.6:.5)+'" d="M66 34h28l44 96H22zM206 34h28l44 96h-116z"/><path d="M0 0h300v5H0z"/></g><path d="M80 5v18M220 5v18" stroke="#1B211E" stroke-width="2"/><path d="M62 36c0-18 36-18 36 0zM202 36c0-18 36-18 36 0z" fill="#B8894D" stroke="#1B211E" stroke-width="2"/></svg>'};
+const words=(ks,a)=>ks.map(k=>val(by(k),a)).filter(Boolean).join(', ');
+const board=a=>{const p=palOf(a),t=a.tex||[],mats=[a.wood!=null?grain(WOODS[a.wood],a.wood):'',...t.map(tex)].filter(Boolean);
+ return'<div class="sec"><h3>Next, your mood <em>boards</em></h3><p class="note">We turn your answers into three boards for you to finalise. This is where they start.</p><div class="board"><figure><div class="chips">'+[1,2,3,5,6].map(i=>'<u style="background:'+p[i]+'"></u>').join('')+'</div>'+cap('Colour palettes',[val(by('temp'),a),val(by('pal'),a)].filter(Boolean).join(', '))+'</figure><figure><div class="mats">'+(mats.join('')||tex(2))+'</div>'+cap('Materials and textures',['wood','shine','tex'].map(k=>val(by(k),a)).filter(Boolean).join(', '))+'</figure><figure>'+lightSvg(a)+''+cap('Lighting mood',val(by('light'),a))+'</figure></div></div>'};
+const brief=()=>{const ch=changes(),sent=S.hist.length>0,m=message(),r=m.hist.length-1,todo=!sent||ch.length;document.body.className='';$('#count').textContent=sent?'Brief R'+(S.hist.length-1):'Your brief';prog(N);q.className='brief';
+ const tk=talk(S.a),revs=S.hist.map((h,i)=>({h,i,c:i&&!S.hist[i-1].gap?diff(dec(S.hist[i-1].c),dec(h.c)):null})).filter(x=>!x.h.gap).reverse();
+ q.innerHTML=(alt?'<div class="bar"><p>This brief came from WhatsApp. This phone also holds a different one.</p><button class="txt" id="usealt">Open the one on this phone</button></div>':'')
+ +'<h1>Your home <em>brief</em></h1><p class="help">'+(sent?'Come back here any time before handover. Change an answer and send the new version to the group.':'Have a look. If it sounds like you, send it to our WhatsApp group.')+'</p>'
+ +'<div class="tb"><div><span>Client</span>'+CLIENT+'</div><div><span>Project</span>'+JOB+'</div><div><span>Home</span>3 BHK, 1161 sq ft carpet</div><div><span>Version</span>'+(todo?'R'+r+', not sent yet':'R'+r+', '+day(last().d))+'</div></div>'
+ +'<div class="send">'+(ch.length?'<p><strong>'+ch.length+(ch.length==1?' change':' changes')+' since R'+(S.hist.length-1)+'</strong></p><p class="note">'+ch.map(esc).join('<br>')+'</p>':'')
+ +(OWN?'<button class="btn" id="pdf">'+(canFiles()?(todo?'Share the PDF on WhatsApp':'Share the PDF again'):'Download the PDF')+'</button>':'')+'<div class="two"><a class="btn'+(OWN?' line':'')+'" id="send" target="_blank" rel="noopener" href="'+esc(wa(m.text))+'">'+(OWN?'Send as a message':todo?(sent?'Send R'+r+' on WhatsApp':'Send on WhatsApp'):'Send R'+r+' again')+'</a><button class="btn line" id="copy">Copy text</button></div>'+(OWN?'':'<a class="btn line" target="_blank" rel="noopener" href="'+esc(PAGE+'#'+code(m.hist,S.st))+'">Get the PDF</a>')+'<p class="note" id="sendnote" role="status">'+esc(flash||(OWN?(canFiles()?'Pick WhatsApp, then our project group.':'Save the PDF, then drop it in our WhatsApp group.'):'WhatsApp opens with the brief written out. Choose our project group and press send.'))+'</p><textarea id="plain" aria-label="Brief text" readonly hidden></textarea></div>'
+ +board(S.a)
+ +(tk.length?'<div class="sec"><h3>To talk about</h3><ul class="talk">'+tk.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')
+ +'<div class="sec"><h3>With you until <em>handover</em></h3><p class="note">Mood boards come first, then drawings and site. At each stage, hold our work against your answers. When you are both happy, tap once.</p><div>'+STAGES.map(([t,ks],i)=>{const v=ks.map(k=>{const t=val(by(k),S.a);return t&&(i<3?t:by(k).l+': '+t)}).filter(Boolean).join(i<3?', ':'. ');return'<div class="stage"><strong>'+t+'</strong><p>'+esc(v||'Check it against your answers')+'</p><button data-st="'+i+'" id="st-'+i+'" aria-pressed="'+!!S.st[i]+'">'+(S.st[i]?(i<3?'Final, ':'Matches, ')+day(S.st[i]).replace(/ \d{4}$/,''):i<3?'Mark as final':'It matches')+'</button>'+(S.st[i]?'<a target="_blank" rel="noopener" href="'+esc(wa(t+(i<3?': final from our side (':': matches our home brief (')+JOB+', R'+Math.max(0,S.hist.length-1)+', '+day(S.st[i])+').'))+'">Tell the WhatsApp group</a>':'')+'</div>'}).join('')+'</div></div>'
+ +[...new Set(Q.map(x=>x.ch))].map(c=>'<div class="sec"><h3>'+esc(c)+'</h3><dl class="rows">'+Q.map((x,i)=>{if(x.ch!=c)return'';const w=rows(x,S.a),L=w.length?w:[[x.g[0].l,'Not answered']];return L.map(([l,v],j)=>'<div><dt>'+esc(l)+'</dt><dd>'+esc(v)+'</dd>'+(j?'':'<button class="txt" data-edit="'+i+'" aria-label="Change '+esc(l)+'">Change</button>')+'</div>').join('')}).join('')+(c=='Working together'&&S.note.trim()?'<div><dt>Note</dt><dd>'+esc(S.note)+'</dd></div>':'')+'</dl></div>').join('')
+ +(revs.length?'<div class="sec"><h3>Versions</h3><ul class="rev">'+revs.map(x=>'<li><strong>R'+x.i+'</strong>, '+day(x.h.d)+'<span>'+(x.c?(x.c.map(esc).join('<br>')||'Note updated'):x.i?'Changes are listed in the WhatsApp group':'First brief')+'</span></li>').join('')+'</ul></div>':'')
+ +'<div class="sec"><button class="txt" id="haveone">Open this brief on another phone</button></div><p class="sign">Measure twice. <em>Live once.</em></p>';
+ paint(S.a);if(OWN){clearTimeout(pt);pt=setTimeout(()=>{if(S.at==N&&q.className=='brief')prep().catch(()=>{})},900)}};
+let pt=0;
+const paste=()=>{document.body.className='nopic';$('#count').textContent='Open a brief';q.className='';q.innerHTML='<h2 tabindex="-1">Open your *brief*</h2>'.replace(/\*(.+?)\*/,'<em>$1</em>')+'<p class="help">'+(PAGE?'Tap the link at the end of the brief in our WhatsApp group. If that doesn\u2019t open it, copy the whole message and paste it here.':'Copy the whole brief message from our WhatsApp group and paste it here.')+'</p><textarea id="pasted" aria-label="Brief message"></textarea><p class="note" id="pnote" role="status"></p><nav><button class="txt" id="pback">Back</button><button class="btn" id="popen">Open brief</button></nav>'};
+const demoStop=()=>{clearInterval(timer);timer=0};
+const welcome=()=>{document.body.className='';q.className='welcome';q.innerHTML=WELCOME;$('#count').textContent='3 BHK interiors';prog(0);
+ if(Object.keys(S.a).length){$('#start').textContent='Carry on where you left'}
+ demoStop();paint(DEMO[0]);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>{demo=(demo+1)%DEMO.length;paint(DEMO[demo])},2800)};
+const show=top=>{demoStop();flash=S.at==N?flash:'';S.at<0?welcome():S.at>=N?brief():step();save();if(top){scrollTo(0,0);const h=q.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}};
+const go=n=>{S.at=Math.max(-1,Math.min(N,n));show(true)};
+let wait=0;
+const refresh=k=>{/* patch the open step without rebuilding fields being used */const x=Q[S.at];for(const g of x.g){const el=$('#g-'+g.k);if(!shown(g,S.a)){if(el)el.remove();continue}if(g.t=='num'){$('#v-'+g.k).textContent=S.a[g.k]||0;continue}if(!el){const i=x.g.indexOf(g),nx=x.g.slice(i+1).map(h=>$('#g-'+h.k)).find(Boolean);if(nx)nx.insertAdjacentHTML('beforebegin',group(g));else $('#groups').insertAdjacentHTML('beforeend',group(g));continue}
+ el.querySelectorAll('.o').forEach(b=>{const i=+b.dataset.i,v=S.a[g.k],s=Array.isArray(v)?v.includes(i):v===i;b.setAttribute('aria-pressed',s);const no=b.querySelector('.no');if(no)no.remove();if(s&&g.t=='pick'&&g.max>1)b.insertAdjacentHTML('beforeend','<span class="no">'+(v.indexOf(i)+1)+'</span>')})}
+ $('#next').textContent=nextText(x);const rl=$('#reflink');if(rl)rl.href=wa(refText());paint(S.a);save()};
+let before=null;
+q.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const a=S.a;
+ if(b.dataset.k){const g=by(b.dataset.k),i=+b.dataset.i,x=Q[S.at],was=all(x);clearTimeout(wait);
+  if(g.t=='one')a[g.k]=a[g.k]===i&&!x.auto?undefined:i;
+  else{let v=[...(a[g.k]||[])];if(v.includes(i))v=v.filter(n=>n!=i);else if(g.x===i)v=[i];else{v=v.filter(n=>n!==g.x);if(v.length>=(g.max||99))v.pop();v.push(i)}if(g.t=='multi')v.sort((m,n)=>m-n);a[g.k]=v.length?v:undefined}
+  if(a[g.k]===undefined)delete a[g.k];
+  if(g.k=='temp'&&a.pal!=null&&!palSet(a).includes(a.pal))delete a.pal;
+  refresh();if(x.auto&&!edit&&!was&&all(x))wait=setTimeout(()=>go(S.at+1),900);
+  if(x.id=='rooms'&&a[g.k]&&a[g.k].length==1){const n=x.g[x.g.indexOf(g)+1],el=n&&!a[n.k]&&$('#g-'+n.k);if(el)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  return}
+ if(b.dataset.n){const k=b.dataset.n,n=Math.max(0,Math.min(9,(a[k]||0)+ +b.dataset.by));if(n)a[k]=n;else delete a[k];if(!a.kids)delete a.ages;if(!a.elders)delete a.stay;return refresh()}
+ if(b.dataset.edit!=null){before=JSON.stringify([S.a,S.note]);edit=true;flash='';return go(+b.dataset.edit)}
+ if(b.dataset.st!=null){const i=+b.dataset.st;S.st[i]=S.st[i]?0:today();const y=scrollY;show();scrollTo(0,y);$('#st-'+i).focus({preventScroll:true});return}
+ switch(b.id){
+ case'start':{const f=Q.findIndex(x=>!done(x));return go(Object.keys(a).length?(f<0?N:f):0)}
+ case'next':clearTimeout(wait);if(edit&&Q[S.at].id=='temp'&&a.pal==null)return go(S.at+1);if(edit){edit=false;return go(N)}return go(S.at+1);
+ case'back':clearTimeout(wait);if(edit){[S.a,S.note]=JSON.parse(before);edit=false;return go(N)}return go(S.at-1);
+ case'send':case'copy':{const m=message(),r=m.hist.length-1;if(b.id=='copy'){const t=m.text,box=$('#plain'),fail=()=>{const p=$('#plain');p.hidden=false;p.value=t;p.focus();p.select();$('#sendnote').textContent='Select this text and copy it into our WhatsApp group.'};
+   try{navigator.clipboard.writeText(t).then(()=>{S.hist=m.hist;S.noteSent=S.note;flash='Copied R'+r+'. Paste it into our WhatsApp group.';const y=scrollY;show();scrollTo(0,y)},fail)}catch(err){fail()}return}
+  setTimeout(()=>{S.hist=m.hist;S.noteSent=S.note;flash='R'+r+' is ready in WhatsApp. Choose our project group and press send. Nothing opened? Use Copy text.';const y=scrollY;show();scrollTo(0,y)},60);return}
+ case'pdf':return void sharePdf(b);
+ case'usealt':S=alt;alt=null;S.at=N;return show(true);
+ case'haveone':demoStop();return paste();
+ case'pback':return show(true);
+ case'popen':{const o=open($('#pasted').value);if(!o){$('#pnote').textContent='We couldn\u2019t find a brief in that text. Copy the whole message, including the last line.';return}S=o;alt=null;return show(true)}}});
+q.addEventListener('input',e=>{if(e.target.id=='note'){S.note=e.target.value;save()}});
+/* the signature PDF, drawn ahead of the tap so the phone's share sheet opens at once */
+const script=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('load'));document.head.append(e)});
+let kit=null;const pdfKit=()=>kit||(kit=script('lib/jspdf-4.2.1.umd.min.js').then(()=>script('pdf.js')).catch(e=>{kit=null;throw e}));
+const raster=(svg,w,h,k)=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#EFE8DC';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.92))};m.onerror=()=>no(new Error('image'));m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+const sized=(svg,w,h)=>svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" '+(svg.includes('viewBox')?'':'viewBox="0 0 '+w+' '+h+'" '));
+const roomSvg=()=>{const c=room.cloneNode(true),A=[...room.querySelectorAll('*')],B=[...c.querySelectorAll('*')];A.forEach((e,i)=>{const o=getComputedStyle(e);if(e.closest('defs'))return;for(const k of['fill','fill-opacity','stroke','stroke-width','stroke-opacity','stroke-linejoin','stroke-linecap','opacity','mix-blend-mode'])B[i].style.setProperty(k,o.getPropertyValue(k).replace(/url\("?[^#"]*(#[^")]+)"?\)/,'url($1)'));B[i].style.transition='none'});c.querySelectorAll('.dim,.dimt').forEach(e=>e.remove());c.removeAttribute('style');c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('viewBox','0 0 900 600');c.setAttribute('width',900);c.setAttribute('height',600);return new XMLSerializer().serializeToString(c)};
+const makePdf=async()=>{await pdfKit();const a=S.a,m=message(),r=m.hist.length-1,p=palOf(a),tx=a.tex||[],W=507.28,names=[...(a.wood!=null?[[WOODS[a.wood][0],grain(WOODS[a.wood],a.wood)]]:[]),...tx.map(i=>[TEX[i][0],tex(i)])],w=(W-8*(names.length-1))/(names.length||1),mats=[];
+ for(const[n,g]of names)mats.push([n,await raster(sized(g,Math.round(w),142),w,142,3)]);
+ const revs=m.hist.map((h,i)=>h.gap?null:['R'+i+', '+day(h.d),i&&!m.hist[i-1].gap?diff(dec(m.hist[i-1].c),dec(h.c)).join('; ')||'Note updated':i?'Changes are listed in the WhatsApp group':'First brief']).filter(Boolean).reverse();
+ const note=S.note.trim().replace(/\s+/g,' ');
+ return{name:'Home brief R'+r+' - Mr and Mrs Neve.pdf',blob:window.makeBriefPdf({client:CLIENT,job:JOB,home:'3 BHK, 1161 sq ft carpet',rev:r,date:day(m.hist[r].d),room:await raster(roomSvg(),900,600,2),palette:words(['temp','pal'],a),materials:words(['wood','shine','tex'],a),lighting:val(by('light'),a),swatches:[['Walls',p[1]],['Panelling',p[2]],['Sofa',p[3]],['Accent',p[5]],['Cushions',p[6]]],mats,light:await raster(sized(lightSvg(a),W,142),W,142,3),talk:talk(a),
+  chapters:[...new Set(Q.map(x=>x.ch))].map(c=>[c,[...Q.filter(x=>x.ch==c).flatMap(x=>rows(x,a)),...(c=='Working together'&&note?[['Note',note]]:[])]]),link:PAGE+'#'+code(m.hist,S.st),stages:STAGES.map(([t,ks],i)=>[t,ks.map(k=>{const v=val(by(k),a);return v&&(i<3?v:by(k).l+': '+v)}).filter(Boolean).join(i<3?', ':'. '),S.st[i]?day(S.st[i]):'']),revs})}};
+const stamp=()=>JSON.stringify([S.a,S.note,S.st,S.hist.length,today()]);
+const prep=()=>{const k=stamp();if(ready&&ready.k==k)return ready.p;const x={k,m:message(),f:null};ready=x;x.p=makePdf().then(f=>{x.f=new File([f.blob],f.name,{type:'application/pdf'});return x});x.p.catch(()=>{if(ready==x)ready=null});return x.p};
+const sharePdf=async b=>{const n=$('#sendnote'),t=b.textContent,say=m=>{const e=$('#sendnote');if(e)e.textContent=m};let x=ready&&ready.k==stamp()&&ready.f?ready:null;
+ if(!x){b.disabled=true;b.textContent='Making the PDF\u2026';try{x=await prep()}catch(e){say('The PDF could not be made. Check your connection, or use Send as a message.');return}finally{b.disabled=false;b.textContent=t}}
+ const sent=w=>{S.hist=x.m.hist;S.noteSent=S.note;flash=w;const y=scrollY;show();scrollTo(0,y)},r=x.m.hist.length-1;
+ if(canFiles()){try{await navigator.share({files:[x.f],title:x.f.name})}catch(e){if(e.name=='AbortError')return say('Not shared yet. Tap again when you are ready.');if(e.name=='NotAllowedError'){b.textContent='PDF ready, tap to share';return}return save()}return sent('R'+r+' shared. We\u2019ll take it from there.')}
+ save();function save(){const u=URL.createObjectURL(x.f),l=document.createElement('a');l.href=u;l.download=x.f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);sent('R'+r+' saved. Drop it in our WhatsApp group.')}};
+/* a brief link from WhatsApp carries the answers after the # */
+const fromHash=()=>{const o=open(location.hash);if(!o)return false;const mine=S.hist.length||Object.keys(S.a).length?S:null,n=o.hist.length-1,m=mine&&mine.hist[n];
+ if(m&&m.d==o.hist[n].d&&m.c==o.hist[n].c){if(mine.hist.length)S.at=N;return true}
+ alt=mine&&mine.hist.length?mine:null;o.note=o.noteSent='';S=o;return true};
+addEventListener('hashchange',()=>{if(fromHash())show(true)});
+const start=d=>{const s=d&&d.a&&d.hist?d:load();if(s){S=Object.assign(S,s);S.st=STAGES.map((_,i)=>S.st[i]||0);S.hist=S.hist.map(fresh)}if(S.at>N)S.at=N;fromHash();show()};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>JSON.parse(JSON.stringify(S)));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
